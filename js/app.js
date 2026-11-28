@@ -1,5 +1,5 @@
 import { loadCatalogue, loadSpreads, loadActiveDeck, applyDeckTheme } from './deck.js';
-import { prepareDeck } from './random.js';
+
 import { createCard } from './card-element.js';
 import { shuffleAnimation, revealFan, drawToSlot } from './animations.js';
 import { positionReading, combinedReading } from './interpretation.js';
@@ -66,6 +66,12 @@ async function init() {
   renderHero();
   renderModes();
   bindEvents();
+  if (orderId) {
+    try {
+      const saved = await orderApi('status');
+      await startReading(saved);
+    } catch (e) { paymentMessage(e.message); }
+  }
 }
 
 function renderHero() {
@@ -101,13 +107,34 @@ function updateQuestionLabel() {
     : 'Your question or theme <span class="muted">(optional)</span>';
 }
 
+const params = new URLSearchParams(location.search);
+const orderId = params.get('order');
+function paymentMessage(message) {
+  const box = $('#payment-message');
+  box.textContent = message;
+  box.hidden = false;
+}
+async function orderApi(action, fields = {}) {
+  const res = await fetch('/.netlify/functions/order', {method:'POST', headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({action, order:orderId, session:params.get('session_id'), ...fields})});
+  const data = await res.json();
+  if (!res.ok) throw Error(data.error || 'Request failed. Please retry.');
+  return data;
+}
+let openingCheckout = false;
+async function checkout(spread, question, reversals) {
+  if (openingCheckout) return;
+  openingCheckout = true;
+  try { const {url} = await orderApi('start',{spread,question,reversals}); location.assign(url); }
+  catch (e) { openingCheckout = false; paymentMessage(e.message); }
+}
 function bindEvents() {
   $('#begin').addEventListener('click', () => show('setup'));
-  document.querySelector('[data-quick="single"]').addEventListener('click', () => startReading('single', '', true));
+  document.querySelector('[data-quick="single"]').addEventListener('click', () => checkout('single', '', true));
   $('#setup-form').addEventListener('submit', (e) => {
     e.preventDefault();
     const fd = new FormData(e.target);
-    startReading(fd.get('mode'), $('#question').value.trim(), $('#reversals').checked);
+    checkout(fd.get('mode'), $('#question').value.trim(), $('#reversals').checked);
   });
   $('#new-reading').addEventListener('click', () => show('setup'));
   $('#save-reading').addEventListener('click', saveReading);
@@ -123,12 +150,11 @@ function bindEvents() {
 }
 
 // ---------- reading flow ----------
-async function startReading(spreadId, question, reversals) {
+async function startReading(saved) {
+  const {spread:spreadId, question} = saved;
   const spread = state.spreads.find((s) => s.id === spreadId) || state.spreads[0];
-  Object.assign(state, { spread, question, reversals, drawn: [], finished: false, busy: true, chapter: 0, perspective: 'mirror' });
-  // The full order is fixed here, with secure randomness, before any animation runs.
-  state.prepared = prepareDeck(state.catalogue.cards.map((c) => c.id), { reversals }).map((e) => ({ ...e, used: false }));
-
+  Object.assign(state, { spread, question, drawn: [], finished: false, busy: true, chapter: 0, perspective: 'mirror' });
+  state.prepared = state.catalogue.cards.map(() => ({used:false}));
   show('table');
   $('#table-title').textContent = spread.name;
   const echo = $('#question-echo');
@@ -144,6 +170,17 @@ async function startReading(spreadId, question, reversals) {
   renderBoard();
   updateStatus('Shuffling…');
 
+  for (const pick of saved.picks) {
+    state.prepared[pick.slot].used = true;
+    const index = state.drawn.length;
+    const d = {card:state.byId.get(pick.id), reversed:pick.reversed, position:spread.positions[index]};
+    state.drawn.push(d);
+    placeInSlot(d,index);
+  }
+  if (saved.picks.length === spread.positions.length) {
+    completeReading();
+    return;
+  }
   const stack = $('#stack');
   stack.hidden = false;
   stack.replaceChildren(...Array.from({ length: 7 }, () => createCard({ back: state.deck.back(), eager: true })));
@@ -285,7 +322,10 @@ async function onFanClick(e) {
   if (!b || state.busy || state.finished) return;
   state.busy = true;
   const prep = state.prepared[Number(b.dataset.prep)];
-  prep.used = true;
+  try {
+    const result = await orderApi('pick',{slot:Number(b.dataset.prep),index:state.drawn.length});
+    Object.assign(prep,result.picks[state.drawn.length],{used:true});
+  } catch (err) {state.busy = false; paymentMessage(err.message); return;}
   const index = state.drawn.length;
   const position = state.spread.positions[index];
   const card = state.byId.get(prep.id);
@@ -303,6 +343,16 @@ async function onFanClick(e) {
   announce(`${position.name}: ${card.name}${prep.reversed ? ', reversed' : ''}.`);
 
   if (state.drawn.length === state.spread.positions.length) {
+    completeReading();
+  } else {
+    const wasFocused = document.activeElement === b;
+    renderFan(false);
+    if (wasFocused) $('#fan-track .fan__card[tabindex="0"]')?.focus();
+  }
+  state.busy = false;
+}
+
+function completeReading() {
     state.finished = true;
     $('#fan').hidden = true;
     $('#fan-hint').hidden = true;
@@ -310,12 +360,7 @@ async function onFanClick(e) {
     renderReading();
     $('#reading').hidden = false;
     $('#reading').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-  } else {
-    const wasFocused = document.activeElement === b;
-    renderFan(false);
-    if (wasFocused) $('#fan-track .fan__card[tabindex="0"]')?.focus();
-  }
-  state.busy = false;
+    requestAi();
 }
 
 let liveRegion;
@@ -431,18 +476,8 @@ async function requestAi() {
   const btn = $('#ai-button');
   btn.disabled = true;
   out.innerHTML = '<p class="muted">Composing a reflection…</p>';
-  const payload = {
-    spread: state.spread.id,
-    question: state.question,
-    cards: state.drawn.map((d) => ({ id: d.card.id, reversed: d.reversed, position: d.position.key })),
-  };
   try {
-    const ctrl = new AbortController();
-    const timer = setTimeout(() => ctrl.abort(), 45_000);
-    const res = await fetch('/.netlify/functions/interpret', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), signal: ctrl.signal });
-    clearTimeout(timer);
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.error || `status ${res.status}`);
+    const data = await orderApi('read');
     const a = data.analysis;
     out.innerHTML = `<span class="ai-label">AI-generated reflection</span>
       <h4>The central theme</h4><p>${esc(a.centralTheme)}</p>
@@ -454,7 +489,7 @@ async function requestAi() {
       <p class="small muted">Written by an AI model from the cards above. It is a prompt for your own thinking, not a prediction or professional advice.</p>`;
   } catch (err) {
     console.warn('AI reflection unavailable:', err.message);
-    out.innerHTML = '<p class="muted">The AI reflection isn’t available right now. The traditional reading above is complete on its own.</p>';
+    out.textContent = err.message + ' Your cards are saved. Use the button to retry.';
     btn.disabled = false;
   }
 }

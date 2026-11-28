@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
-const fn = require('../netlify/functions/interpret.js');
+const fn = require('../server/interpret.js');
 const { validateRequest, validateAnalysis } = fn._internal;
 
 const good = { spread: 'past-present-future', question: 'Should I take the course?', cards: [

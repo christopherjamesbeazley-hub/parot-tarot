@@ -18,6 +18,7 @@
   <script type="module" src="js/app.js"></script>
 </head>
 <body>
+  <p id="payment-message" role="alert" hidden></p>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <a class="brand" href="./" aria-label="Tarot Experience home">
@@ -41,7 +42,7 @@
         <p class="lede">Sometimes the most interesting answers begin with a better question.</p>
         <div class="entrance__actions">
           <button class="btn btn--primary" type="button" id="begin">Begin your reading</button>
-          <button class="btn btn--ghost" type="button" data-quick="single">Draw a single card</button>
+          <button class="btn btn--ghost" type="button" data-quick="single">Single card · €4</button>
         </div>
         <p class="deck-badge" id="deck-badge" aria-live="polite">Loading deck…</p>
       </div>
@@ -64,7 +65,7 @@
           </div>
           <div class="field">
             <label class="check"><input type="checkbox" id="reversals" checked> Include reversed cards</label>
-            <button class="btn btn--primary" type="submit">Shuffle the deck</button>
+            <button class="btn btn--primary" type="submit">Continue to checkout</button>
           </div>
         </div>
       </form>

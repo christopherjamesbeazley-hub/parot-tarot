@@ -7,7 +7,10 @@
     "start": "npx --yes serve -l 8080 .",
     "dev": "netlify dev",
     "manifest": "node scripts/build-manifest.mjs",
-    "test": "node scripts/build-manifest.mjs --check && node --test tests/*.test.mjs"
+    "test": "node scripts/build-manifest.mjs --check && node --test tests/*.test.mjs",
+    "demo": "node scripts/demo.cjs"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  }
 }

@@ -2,8 +2,8 @@
 // Provider-independent: set AI_PROVIDER, AI_API_KEY and AI_MODEL in the Netlify environment.
 // Without AI_API_KEY it answers 503 and the site keeps working with traditional readings.
 
-const catalogue = require('../../data/cards.json');
-const { spreads } = require('../../data/spreads.json');
+const catalogue = require('../data/cards.json');
+const { spreads } = require('../data/spreads.json');
 
 const CARDS = new Map(catalogue.cards.map((c) => [c.id, c]));
 const SPREADS = new Map(spreads.map((s) => [s.id, s]));

@@ -2,7 +2,7 @@
 
 An interactive 78-card tarot reading site for reflection, plus **Deck Studio**: a separate page where a customer uploads their own card designs and gets a finished, deployable deck.
 
-No framework and no build step. Plain HTML, CSS and JavaScript modules, with one optional Netlify Function for AI reflections.
+No framework and no build step. Plain HTML, CSS and JavaScript modules, with Netlify Functions for paid orders and Stripe webhooks.
 
 ## Pages
 
@@ -38,30 +38,11 @@ Images never leave the browser unless the exported files are deployed. Cards wit
 ## Run locally
 
 ```bash
-npm start          # serves the site at http://localhost:8080
-npm test           # unit tests (catalogue, randomness, matcher, zip, exporter, AI endpoint)
+npm run demo       # full local prototype, simulated checkout and reading API
+npm test           # application and paid-order regression suites
 ```
 
-Open via a server, not `file://`, because the site loads JSON and ES modules.
-
-## Deploy to Netlify
-
-Connect the folder or repository, or drag the folder into Netlify. `netlify.toml` sets the publish directory, the functions folder and security headers. No build is required (the build command only refreshes `site-manifest.json`).
-
-### Optional AI reflection
-
-Set environment variables in Netlify:
-
-| Variable | Default | Notes |
-|---|---|---|
-| `AI_API_KEY` | none | Required to enable. Without it the endpoint returns 503 and the site shows the traditional reading only. |
-| `AI_PROVIDER` | `anthropic` | `anthropic`, `openai`, or any OpenAI-compatible API |
-| `AI_MODEL` | `claude-sonnet-5-5` for Anthropic | Required for other providers |
-| `AI_BASE_URL` | `https://api.openai.com/v1` | For OpenAI-compatible providers |
-| `AI_TIMEOUT_MS` | `25000` | |
-| `AI_RATE_LIMIT` | `8` | Requests per client per 10 minutes (best effort, per function instance) |
-
-The function validates the reading (known spread, real cards, no duplicates, correct positions), sends only the cards and the optional question, validates the model's JSON, and re-applies the true card names so the model cannot alter the draw. The key never reaches the browser.
+Open http://127.0.0.1:8080 in the same browser throughout checkout. Restarting the demo clears its orders. The hosted implementation uses Stripe, Supabase and the configured model provider. See [plan.md](plan.md) for staging configuration and [trail.md](trail.md) for verification results.
 
 ## Structure
 
@@ -74,7 +55,7 @@ js/        app.js (reading room), studio.js (Deck Studio)
            exporter.js + zip.js (code and zip export), card-art.js (default artwork)
            random.js (crypto shuffle), animations.js, interpretation.js, journal.js
 data/      cards.json (78 cards), spreads.json, deck.json (active packaged deck)
-netlify/functions/interpret.js
+netlify/functions/order.js, stripe-webhook.js; server/interpret.js
 scripts/build-manifest.mjs   list of files included in "Download complete site"
 tests/     node:test suites
 ```
