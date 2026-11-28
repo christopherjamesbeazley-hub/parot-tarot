@@ -13,7 +13,7 @@ exports.handler = async event => {
   if (!parts.some(x=>/^v1=[0-9a-f]{64}$/.test(x) && timingSafeEqual(signature,Buffer.from(x.slice(3),'hex')))) return reply(400,{error:'Invalid signature.'});
   try {
     const e = JSON.parse(raw);
-    if (e.type === 'checkout.session.completed') await fulfill(services(process.env),e.data.object);
+    if (['checkout.session.completed','checkout.session.async_payment_succeeded'].includes(e.type)) await fulfill(services(process.env),e.data.object);
     return reply(200,{received:true});
   } catch {return reply(503,{error:'Retry delivery.'});}
 };

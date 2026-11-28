@@ -7,9 +7,13 @@ function view(row) {
   return {spread: row.spread, question: row.question, picks: row.picks.map(slot => ({slot, ...row.deck[slot]})), analysis:row.analysis};
 }
 async function fulfill(db, session) {
-  if (session.metadata?.app !== 'parot-tarot' || !/^[a-f0-9-]{36}$/.test(session.client_reference_id || '')) return false;
+  if (!/^[a-f0-9-]{36}$/.test(session.client_reference_id || '')) return false;
   const row = await db.get(session.client_reference_id);
-  if (!row || session.mode !== 'payment' || session.status !== 'complete' || session.payment_status !== 'paid' ||
+  if (!row) return false;
+  const legacy = session.metadata?.app === 'parot-tarot';
+  const matchingProduct = session.metadata?.productId === 'parot-' + row.spread &&
+    session.metadata.quantity === '1' && session.metadata.ref === row.id;
+  if ((!legacy && !matchingProduct) || session.mode !== 'payment' || session.status !== 'complete' || session.payment_status !== 'paid' ||
       session.currency !== 'eur' || session.amount_total !== row.amount) return false;
   return row.paid || Boolean(await db.update(row,{paid:true})) || (await db.get(row.id)).paid;
 }

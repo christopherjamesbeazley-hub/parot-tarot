@@ -27,9 +27,12 @@ for (const [spread, count, price] of [['single',1,400],['crossroads',3,1000],['p
     assert.equal(row.amount,price);
     assert.equal((await request('status',{},'')).statusCode,403);
     assert.equal((await request('pick',{slot:0,index:0})).statusCode,402);
-    session={client_reference_id:row.id,metadata:{app:'parot-tarot'},amount_total:1,currency:'eur',mode:'payment',status:'complete',payment_status:'paid'};
+    session={client_reference_id:row.id,metadata:{productId:'parot-'+spread,quantity:'1',ref:row.id},amount_total:1,currency:'eur',mode:'payment',status:'complete',payment_status:'paid'};
     assert.equal(await orders.fulfill(db,session),false);
     session.amount_total=price;
+    session.metadata.productId='parot-other';
+    assert.equal(await orders.fulfill(db,session),false);
+    session.metadata.productId='parot-'+spread;
     assert.equal((await request('status',{session:'cs_test_abc'})).statusCode,200);
     assert.equal(await orders.fulfill(db,session),true);
     const first=await Promise.all([request('pick',{slot:0,index:0}), request('pick',{slot:1,index:0})]);

@@ -9,3 +9,5 @@ Implemented Stripe-hosted checkout with server-side pricing, a signed webhook an
 Verified all four local demo journeys over HTTP from unpaid order to simulated checkout, card selection, readout and cached reopening. Automated order tests cover the four prices, missing ownership, unpaid access, incorrect amount, duplicate fulfillment, competing selections, extra draws, provider failure and cached retries.
 
 The demo holds orders in memory until restart. Hosted adapters and the SQL migration await staging verification. A graphical Chromium test could not start because this workspace lacks the browser executable. No live charge, hosted deployment or model call was made.
+
+Switched new hosted purchases to the Payzip gateway. Tarot confirms the order reference, exact spread product, quantity, currency, amount and paid session. Existing direct-checkout orders remain redeemable. The production callback uses https://parot-tarot-project.netlify.app/. Hosted verification is pending.
