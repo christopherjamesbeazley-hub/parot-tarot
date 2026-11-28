@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Deck Studio: Upload Your Tarot Designs</title>
+  <meta name="description" content="Upload your own tarot card designs. Deck Studio matches them to all 78 cards, adjusts them to one size and exports a ready-to-deploy deck.">
+  <meta name="theme-color" content="#0b0d1e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='7' y='3' width='18' height='26' rx='2' fill='%230b0d1e' stroke='%23c9a45c' stroke-width='1.6'/%3E%3Ccircle cx='16' cy='16' r='4' fill='none' stroke='%23c9a45c' stroke-width='1.4'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600&display=swap">
+  <script src="js/theme.js"></script>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/deck-theme.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/cards.css">
+  <link rel="stylesheet" href="css/studio.css">
+  <script type="module" src="js/studio.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="Tarot Experience home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="1.5"/><circle cx="12" cy="12" r="3"/><path d="M12 5.5v2M12 16.5v2"/></svg>
+      Arcana
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="./">Reading Room</a>
+      <a href="studio.html" aria-current="page">Deck Studio</a>
+      <button type="button" class="theme-toggle" id="theme-toggle">Day</button>
+    </nav>
+  </header>
+
+  <main id="main" class="studio">
+    <section class="studio__intro">
+      <p class="eyebrow">Deck Studio</p>
+      <h1>Bring your own designs.</h1>
+      <p class="lede">Upload card artwork and Deck Studio does the rest: it recognises which card each image is, trims scan borders, turns sideways images upright, sizes every card to one proportion and picks colours to match. Then it writes the code.</p>
+      <p class="small muted">Your images stay in this browser. Nothing is uploaded to a server unless you deploy the exported files yourself.</p>
+    </section>
+
+    <!-- 1. Upload -->
+    <section class="studio__step" aria-labelledby="s1">
+      <h2 id="s1"><span class="step-num">1</span> Upload your designs</h2>
+      <div class="upload-grid">
+        <div class="dropzone" id="dropzone">
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="10" y="6" width="22" height="32" rx="2"/><rect x="16" y="10" width="22" height="32" rx="2"/><path d="M27 21v12M21.5 26.5 27 21l5.5 5.5"/></svg>
+          <p><strong>Drop card images here</strong>, or choose files</p>
+          <p class="small muted" id="drop-help">PNG, JPG, WebP, AVIF, GIF or SVG · up to 30 MB each · any number at once.
+            Names like <code>the-fool.png</code>, <code>queen_of_cups.jpg</code>, <code>w03.webp</code> or <code>01.png … 78.png</code> are recognised.</p>
+          <div class="dropzone__buttons">
+            <label class="btn btn--primary">Choose images<input type="file" id="file-input" accept="image/*" multiple class="visually-hidden"></label>
+            <label class="btn">Choose a folder<input type="file" id="folder-input" webkitdirectory multiple class="visually-hidden"></label>
+            <button class="btn btn--ghost" type="button" id="load-demo">Try the demo deck</button>
+          </div>
+        </div>
+        <div class="dropzone dropzone--back" id="back-drop">
+          <button type="button" class="back-preview" id="back-preview" aria-label="Edit the card back"></button>
+          <p><strong>Card back</strong></p>
+          <p class="small muted">Optional. Files named “back” are picked up automatically.</p>
+          <label class="btn btn--small">Choose back<input type="file" id="back-input" accept="image/*" class="visually-hidden"></label>
+        </div>
+      </div>
+
+      <details class="panel settings" id="settings">
+        <summary>Adjustment settings</summary>
+        <div class="settings__grid">
+          <div class="field">
+            <label for="ratio">Card proportions</label>
+            <select class="input" id="ratio">
+              <option value="auto">Auto: match the uploads</option>
+              <option value="tarot">Classic tarot (70 × 120 mm)</option>
+              <option value="bridge">Bridge (57 × 89 mm)</option>
+              <option value="poker">Poker (63 × 88 mm)</option>
+              <option value="custom">Custom…</option>
+            </select>
+            <span class="small muted" id="ratio-note"></span>
+          </div>
+          <div class="field" id="custom-ratio-field" hidden>
+            <label for="custom-w">Custom size (width × height)</label>
+            <div class="inline-inputs"><input class="input" id="custom-w" type="number" min="1" step="1" value="70" aria-label="Width"><span>×</span><input class="input" id="custom-h" type="number" min="1" step="1" value="120" aria-label="Height"></div>
+          </div>
+          <div class="field">
+            <label for="fit">When an image doesn’t match</label>
+            <select class="input" id="fit">
+              <option value="cover">Crop to fill the card</option>
+              <option value="contain">Fit inside, with a matching border</option>
+            </select>
+          </div>
+          <div class="field">
+            <span class="label">Automatic fixes</span>
+            <label class="check"><input type="checkbox" id="auto-trim" checked> Trim scan borders and white edges</label>
+            <label class="check"><input type="checkbox" id="auto-rotate" checked> Turn sideways images upright</label>
+          </div>
+          <div class="field">
+            <label for="quality">Output size</label>
+            <select class="input" id="quality">
+              <option value="480">Light (480 px wide)</option>
+              <option value="640" selected>Standard (640 px wide)</option>
+              <option value="900">High (900 px wide)</option>
+            </select>
+          </div>
+        </div>
+      </details>
+
+      <div class="progress" id="progress" hidden>
+        <div class="progress__bar"><span id="progress-fill"></span></div>
+        <p class="small muted" id="progress-text" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- 2. Review -->
+    <section class="studio__step" aria-labelledby="s2">
+      <div class="step-head">
+        <h2 id="s2"><span class="step-num">2</span> Check the deck</h2>
+        <div class="summary" id="summary" aria-live="polite"></div>
+      </div>
+      <div class="step-tools">
+        <p class="small muted">Select any card to change its image, rotate it, reset it or use it as the card back. Cards without an upload use the built-in engraved design.</p>
+        <button class="btn btn--small btn--ghost btn--danger" type="button" id="reset-all">Reset all to default</button>
+      </div>
+
+      <div class="tray panel" id="tray" hidden>
+        <h3>Images that need a home</h3>
+        <p class="small muted">These couldn’t be matched by name, or matched a card that already had an image. Choose where each one goes.</p>
+        <ul class="tray__list" id="tray-list"></ul>
+      </div>
+
+      <div class="legend small" aria-hidden="true">
+        <span><i class="dot dot--name"></i>Matched by name</span>
+        <span><i class="dot dot--number"></i>Matched by number</span>
+        <span><i class="dot dot--order"></i>Placed by file order: please check</span>
+        <span><i class="dot dot--manual"></i>Set by you</span>
+        <span><i class="dot dot--empty"></i>Default design</span>
+      </div>
+      <div id="slots"></div>
+    </section>
+
+    <!-- 3. Finish -->
+    <section class="studio__step" aria-labelledby="s3">
+      <h2 id="s3"><span class="step-num">3</span> Name, colour and publish</h2>
+      <div class="finish">
+        <div class="finish__preview">
+          <button class="preview-card" id="preview-card" type="button" aria-label="Flip the preview card"></button>
+          <p class="small muted">Select to flip</p>
+        </div>
+        <div>
+          <div class="field">
+            <label for="deck-name">Deck name</label>
+            <input class="input" id="deck-name" maxlength="60" value="My Tarot Deck">
+          </div>
+          <div class="colour-row">
+            <div class="field"><label for="accent">Accent colour</label><input class="input input--colour" type="color" id="accent" value="#c9a45c"></div>
+            <div class="field"><label for="back-tint">Back tint</label><input class="input input--colour" type="color" id="back-tint" value="#171a3a"></div>
+            <button class="btn btn--small btn--ghost" type="button" id="auto-colours">Detect from artwork</button>
+          </div>
+          <div class="reading__actions">
+            <button class="btn btn--primary" type="button" id="use-deck">Use in Reading Room</button>
+            <button class="btn" type="button" id="export-deck">Download deck package</button>
+            <button class="btn" type="button" id="export-site">Download complete site</button>
+            <button class="btn btn--ghost btn--danger" type="button" id="reset-deck">Start over</button>
+          </div>
+          <p class="small muted" id="publish-note"></p>
+        </div>
+      </div>
+
+      <div class="code panel">
+        <div class="code__head">
+          <h3>Generated code</h3>
+          <div class="switch" role="tablist" aria-label="Generated files" id="code-tabs">
+            <button type="button" role="tab" data-file="json" aria-selected="true" aria-pressed="true">data/deck.json</button>
+            <button type="button" role="tab" data-file="css" aria-selected="false" aria-pressed="false">css/deck-theme.css</button>
+            <button type="button" role="tab" data-file="readme" aria-selected="false" aria-pressed="false">Install notes</button>
+          </div>
+        </div>
+        <pre class="code__body" tabindex="0"><code id="code-output"></code></pre>
+        <button class="btn btn--small" type="button" id="copy-code">Copy</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="slot-dialog" aria-labelledby="slot-title">
+    <div class="dialog__head"><h2 id="slot-title"></h2><button class="btn btn--small btn--ghost" type="button" data-close>Close</button></div>
+    <div class="dialog__body slot-editor">
+      <div class="slot-editor__preview" id="slot-preview"></div>
+      <div>
+        <div class="field">
+          <label for="slot-source">Image for this card</label>
+          <select class="input" id="slot-source"></select>
+        </div>
+        <div class="reading__actions">
+          <button class="btn btn--small" type="button" data-rotate="-90">Rotate left</button>
+          <button class="btn btn--small" type="button" data-rotate="90">Rotate right</button>
+          <button class="btn btn--small" type="button" data-rotate="180">Turn upside down</button>
+        </div>
+        <div class="reading__actions slot-editor__more">
+          <label class="btn btn--small">Upload a different image<input type="file" id="slot-file" accept="image/*" class="visually-hidden"></label>
+          <button class="btn btn--small" type="button" id="slot-as-back">Use as card back</button>
+          <button class="btn btn--small btn--ghost" type="button" id="slot-reset">Use default design</button>
+        </div>
+        <p class="small muted" id="slot-info" style="margin-top:12px"></p>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">Deck Studio processes images entirely in your browser.</footer>
+</body>
+</html>

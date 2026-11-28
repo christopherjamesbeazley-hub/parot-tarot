@@ -1,0 +1,6 @@
+{
+  "format": "tarot-experience-deck@1",
+  "name": "Engraved default deck",
+  "note": "No custom artwork. Deck Studio replaces this file (and adds assets/cards/custom/) when you export a deck.",
+  "cards": {}
+}

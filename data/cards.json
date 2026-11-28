@@ -1,0 +1,2623 @@
+{
+ "format": "tarot-experience-catalogue@1",
+ "deckHistory": [
+  "Tarot cards first appear in 15th-century northern Italy as playing cards (carte da trionfi) used for trick-taking games.",
+  "Esoteric and divinatory associations are documented from the late 18th century, notably in Antoine Court de Gebelin's Le Monde primitif (1781) and the works of Etteilla.",
+  "The deck most modern meanings draw on was published in 1909, illustrated by Pamela Colman Smith under the direction of A. E. Waite.",
+  "Waite swapped the traditional positions of Strength and Justice, following the Hermetic Order of the Golden Dawn; Marseille-pattern decks keep Justice VIII and Strength XI."
+ ],
+ "suits": {
+  "wands": {
+   "name": "Wands",
+   "element": "fire",
+   "domain": "energy, ambition and creative drive"
+  },
+  "cups": {
+   "name": "Cups",
+   "element": "water",
+   "domain": "emotion, relationships and intuition"
+  },
+  "swords": {
+   "name": "Swords",
+   "element": "air",
+   "domain": "thought, truth and conflict"
+  },
+  "pentacles": {
+   "name": "Pentacles",
+   "element": "earth",
+   "domain": "work, the body and material resources"
+  }
+ },
+ "rankThemes": {
+  "1": "new beginnings and pure potential",
+  "2": "balance, partnership and choice",
+  "3": "growth and collaboration",
+  "4": "stability and consolidation",
+  "5": "conflict, loss or disruption",
+  "6": "harmony, exchange and transition",
+  "7": "reflection, assessment and testing",
+  "8": "movement, effort and mastery",
+  "9": "culmination nearing completion",
+  "10": "completion and the end of a cycle",
+  "11": "curiosity and the student's mind",
+  "12": "action and pursuit",
+  "13": "inner mastery and nurture",
+  "14": "outer mastery and leadership"
+ },
+ "cards": [
+  {
+   "id": "major-00",
+   "number": 0,
+   "numeral": "0",
+   "name": "The Fool",
+   "arcana": "major",
+   "suit": null,
+   "rank": null,
+   "element": null,
+   "keywords": {
+    "upright": [
+     "beginnings",
+     "spontaneity",
+     "trust"
+    ],
+    "reversed": [
+     "recklessness",
+     "hesitation",
+     "naivety"
+    ]
+   },
+   "upright": "A leap into the unknown with openness and trust.",
+   "reversed": "Holding back from a leap, or leaping without looking.",
+   "symbolism": "In the Smith-Waite image a young traveller steps toward a cliff edge with a small bag, a white rose and a dog at his heels: openness, innocence and the instinct that accompanies a journey.",
+   "question": "What would you begin if you did not need to know how it ends?",
+   "perspectives": {
+    "mirror": "Where does beginnings already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through spontaneity, even slightly?"
+   },
+   "history": "The Major Arcana descend from the trump cards (trionfi) of 15th-century northern Italian decks, which were used for card games. Names and ordering varied by region before later standard patterns emerged; divinatory readings of these cards are documented from the late 18th century onward.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/major-00.webp"
+  },
+  {
+   "id": "major-01",
+   "number": 1,
+   "numeral": "I",
+   "name": "The Magician",
+   "arcana": "major",
+   "suit": null,
+   "rank": null,
+   "element": null,
+   "keywords": {
+    "upright": [
+     "willpower",
+     "skill",
+     "manifestation"
+    ],
+    "reversed": [
+     "manipulation",
+     "untapped talent",
+     "scattered focus"
+    ]
+   },
+   "upright": "Bringing intention and resources together to make something real.",
+   "reversed": "Ability misdirected, or talent left unused.",
+   "symbolism": "A figure raises a wand toward the sky and points to the earth; the four suit emblems lie on the table before him. The tools to act are already present.",
+   "question": "Which of your tools are you not yet using?",
+   "perspectives": {
+    "mirror": "Where does willpower already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through skill, even slightly?"
+   },
+   "history": "The Major Arcana descend from the trump cards (trionfi) of 15th-century northern Italian decks, which were used for card games. Names and ordering varied by region before later standard patterns emerged; divinatory readings of these cards are documented from the late 18th century onward.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/major-01.webp"
+  },
+  {
+   "id": "major-02",
+   "number": 2,
+   "numeral": "II",
+   "name": "The High Priestess",
+   "arcana": "major",
+   "suit": null,
+   "rank": null,
+   "element": null,
+   "keywords": {
+    "upright": [
+     "intuition",
+     "the unseen",
+     "inner knowledge"
+    ],
+    "reversed": [
+     "secrets",
+     "ignoring intuition",
+     "withdrawal"
+    ]
+   },
+   "upright": "Quiet knowing: truth found by listening rather than acting.",
+   "reversed": "Disconnected from inner signals, or keeping too much hidden.",
+   "symbolism": "She sits between a dark and a light pillar marked B and J, before a veil decorated with pomegranates, holding a partly hidden scroll: knowledge that is not fully revealed.",
+   "question": "What do you already know but have not yet admitted?",
+   "perspectives": {
+    "mirror": "Where does intuition already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through the unseen, even slightly?"
+   },
+   "history": "The Major Arcana descend from the trump cards (trionfi) of 15th-century northern Italian decks, which were used for card games. Names and ordering varied by region before later standard patterns emerged; divinatory readings of these cards are documented from the late 18th century onward.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/major-02.webp"
+  },
+  {
+   "id": "major-03",
+   "number": 3,
+   "numeral": "III",
+   "name": "The Empress",
+   "arcana": "major",
+   "suit": null,
+   "rank": null,
+   "element": null,
+   "keywords": {
+    "upright": [
+     "abundance",
+     "nurture",
+     "creativity"
+    ],
+    "reversed": [
+     "dependence",
+     "creative block",
+     "self-neglect"
+    ]
+   },
+   "upright": "Growth, sensuality and creative fertility.",
+   "reversed": "Nurture turned outward until the self is depleted, or creativity stalled.",
+   "symbolism": "Crowned with stars and seated among ripening wheat beside a heart-shaped shield bearing the Venus symbol: the abundance of nature.",
+   "question": "What in your life is asking to be nourished?",
+   "perspectives": {
+    "mirror": "Where does abundance already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through nurture, even slightly?"
+   },
+   "history": "The Major Arcana descend from the trump cards (trionfi) of 15th-century northern Italian decks, which were used for card games. Names and ordering varied by region before later standard patterns emerged; divinatory readings of these cards are documented from the late 18th century onward.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/major-03.webp"
+  },
+  {
+   "id": "major-04",
+   "number": 4,
+   "numeral": "IV",
+   "name": "The Emperor",
+   "arcana": "major",
+   "suit": null,
+   "rank": null,
+   "element": null,
+   "keywords": {
+    "upright": [
+     "structure",
+     "authority",
+     "stability"
+    ],
+    "reversed": [
+     "rigidity",
+     "control",
+     "domination"
+    ]
+   },
+   "upright": "Order, boundaries and the authority to build lasting structure.",
+   "reversed": "Structure becomes rigidity; control without care.",
+   "symbolism": "A stern ruler sits on a stone throne carved with rams' heads before barren mountains: authority, discipline and the founding of order.",
+   "question": "Where would clearer structure give you more freedom?",
+   "perspectives": {
+    "mirror": "Where does structure already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through authority, even slightly?"
+   },
+   "history": "The Major Arcana descend from the trump cards (trionfi) of 15th-century northern Italian decks, which were used for card games. Names and ordering varied by region before later standard patterns emerged; divinatory readings of these cards are documented from the late 18th century onward.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/major-04.webp"
+  },
+  {
+   "id": "major-05",
+   "number": 5,
+   "numeral": "V",
+   "name": "The Hierophant",
+   "arcana": "major",
+   "suit": null,
+   "rank": null,
+   "element": null,
+   "keywords": {
+    "upright": [
+     "tradition",
+     "teaching",
+     "belonging"
+    ],
+    "reversed": [
+     "rebellion",
+     "unconventional paths",
+     "dogma"
+    ]
+   },
+   "upright": "Shared tradition, mentors and institutions that carry wisdom.",
+   "reversed": "Questioning inherited rules, or rules held too tightly.",
+   "symbolism": "A religious figure raises a hand in blessing over two followers; crossed keys lie at his feet: transmitted teaching and conventional belief.",
+   "question": "Which beliefs did you inherit, and which have you chosen?",
+   "perspectives": {
+    "mirror": "Where does tradition already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through teaching, even slightly?"
+   },
+   "history": "The Major Arcana descend from the trump cards (trionfi) of 15th-century northern Italian decks, which were used for card games. Names and ordering varied by region before later standard patterns emerged; divinatory readings of these cards are documented from the late 18th century onward.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/major-05.webp"
+  },
+  {
+   "id": "major-06",
+   "number": 6,
+   "numeral": "VI",
+   "name": "The Lovers",
+   "arcana": "major",
+   "suit": null,
+   "rank": null,
+   "element": null,
+   "keywords": {
+    "upright": [
+     "union",
+     "values",
+     "choice"
+    ],
+    "reversed": [
+     "disharmony",
+     "misalignment",
+     "avoided choice"
+    ]
+   },
+   "upright": "Meaningful connection and choices that express your values.",
+   "reversed": "A choice avoided, or values out of alignment.",
+   "symbolism": "Two figures stand beneath an angel; behind them a fruit tree with a serpent and a tree of flames: relationship framed as a choice.",
+   "question": "What choice would most honestly express your values?",
+   "perspectives": {
+    "mirror": "Where does union already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through values, even slightly?"
+   },
+   "history": "The Major Arcana descend from the trump cards (trionfi) of 15th-century northern Italian decks, which were used for card games. Names and ordering varied by region before later standard patterns emerged; divinatory readings of these cards are documented from the late 18th century onward.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/major-06.webp"
+  },
+  {
+   "id": "major-07",
+   "number": 7,
+   "numeral": "VII",
+   "name": "The Chariot",
+   "arcana": "major",
+   "suit": null,
+   "rank": null,
+   "element": null,
+   "keywords": {
+    "upright": [
+     "determination",
+     "direction",
+     "will"
+    ],
+    "reversed": [
+     "lack of direction",
+     "aggression",
+     "loss of control"
+    ]
+   },
+   "upright": "Driving forward by harnessing opposing forces.",
+   "reversed": "Pulling in two directions at once; force without steering.",
+   "symbolism": "A charioteer stands in a canopied chariot drawn by a black and a white sphinx, with no visible reins: control through will rather than force.",
+   "question": "What opposing forces do you need to steer together?",
+   "perspectives": {
+    "mirror": "Where does determination already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through direction, even slightly?"
+   },
+   "history": "The Major Arcana descend from the trump cards (trionfi) of 15th-century northern Italian decks, which were used for card games. Names and ordering varied by region before later standard patterns emerged; divinatory readings of these cards are documented from the late 18th century onward.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/major-07.webp"
+  },
+  {
+   "id": "major-08",
+   "number": 8,
+   "numeral": "VIII",
+   "name": "Strength",
+   "arcana": "major",
+   "suit": null,
+   "rank": null,
+   "element": null,
+   "keywords": {
+    "upright": [
+     "courage",
+     "compassion",
+     "inner strength"
+    ],
+    "reversed": [
+     "self-doubt",
+     "low energy",
+     "raw emotion"
+    ]
+   },
+   "upright": "Gentle, patient strength that calms rather than forces.",
+   "reversed": "Doubting your own resilience, or struggling with impulses.",
+   "symbolism": "A woman calmly closes a lion's jaws, an infinity sign above her head: mastery through gentleness. Smith-Waite numbers Strength VIII; Marseille-pattern decks number it XI.",
+   "question": "Where could gentleness achieve what force cannot?",
+   "perspectives": {
+    "mirror": "Where does courage already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through compassion, even slightly?"
+   },
+   "history": "The Major Arcana descend from the trump cards (trionfi) of 15th-century northern Italian decks, which were used for card games. Names and ordering varied by region before later standard patterns emerged; divinatory readings of these cards are documented from the late 18th century onward.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/major-08.webp"
+  },
+  {
+   "id": "major-09",
+   "number": 9,
+   "numeral": "IX",
+   "name": "The Hermit",
+   "arcana": "major",
+   "suit": null,
+   "rank": null,
+   "element": null,
+   "keywords": {
+    "upright": [
+     "introspection",
+     "solitude",
+     "guidance"
+    ],
+    "reversed": [
+     "isolation",
+     "loneliness",
+     "withdrawal"
+    ]
+   },
+   "upright": "Stepping back to search for inner truth.",
+   "reversed": "Solitude that has become isolation.",
+   "symbolism": "An old man stands on a snowy peak holding a lantern containing a six-pointed star: wisdom sought alone and offered as a light for others.",
+   "question": "What would you hear if things were quieter?",
+   "perspectives": {
+    "mirror": "Where does introspection already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through solitude, even slightly?"
+   },
+   "history": "The Major Arcana descend from the trump cards (trionfi) of 15th-century northern Italian decks, which were used for card games. Names and ordering varied by region before later standard patterns emerged; divinatory readings of these cards are documented from the late 18th century onward.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/major-09.webp"
+  },
+  {
+   "id": "major-10",
+   "number": 10,
+   "numeral": "X",
+   "name": "Wheel of Fortune",
+   "arcana": "major",
+   "suit": null,
+   "rank": null,
+   "element": null,
+   "keywords": {
+    "upright": [
+     "cycles",
+     "change",
+     "turning points"
+    ],
+    "reversed": [
+     "resistance to change",
+     "setbacks",
+     "clinging"
+    ]
+   },
+   "upright": "Cycles turn; circumstances shift beyond individual control.",
+   "reversed": "Resisting the turn of the wheel, or a downturn in a cycle.",
+   "symbolism": "A great wheel inscribed with letters and alchemical signs, surrounded by a sphinx, a serpent and winged figures holding books: the turning of fortune.",
+   "question": "What part of this change can you work with rather than against?",
+   "perspectives": {
+    "mirror": "Where does cycles already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through change, even slightly?"
+   },
+   "history": "The Major Arcana descend from the trump cards (trionfi) of 15th-century northern Italian decks, which were used for card games. Names and ordering varied by region before later standard patterns emerged; divinatory readings of these cards are documented from the late 18th century onward.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/major-10.webp"
+  },
+  {
+   "id": "major-11",
+   "number": 11,
+   "numeral": "XI",
+   "name": "Justice",
+   "arcana": "major",
+   "suit": null,
+   "rank": null,
+   "element": null,
+   "keywords": {
+    "upright": [
+     "fairness",
+     "truth",
+     "accountability"
+    ],
+    "reversed": [
+     "unfairness",
+     "dishonesty",
+     "avoidance"
+    ]
+   },
+   "upright": "Cause and effect; decisions weighed with honesty.",
+   "reversed": "Avoiding accountability, or a sense of imbalance.",
+   "symbolism": "A seated figure holds scales and an upright sword between two pillars: impartial judgement. Smith-Waite numbers Justice XI; Marseille-pattern decks number it VIII.",
+   "question": "What would a fair outcome look like for everyone involved?",
+   "perspectives": {
+    "mirror": "Where does fairness already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through truth, even slightly?"
+   },
+   "history": "The Major Arcana descend from the trump cards (trionfi) of 15th-century northern Italian decks, which were used for card games. Names and ordering varied by region before later standard patterns emerged; divinatory readings of these cards are documented from the late 18th century onward.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/major-11.webp"
+  },
+  {
+   "id": "major-12",
+   "number": 12,
+   "numeral": "XII",
+   "name": "The Hanged Man",
+   "arcana": "major",
+   "suit": null,
+   "rank": null,
+   "element": null,
+   "keywords": {
+    "upright": [
+     "surrender",
+     "new perspective",
+     "pause"
+    ],
+    "reversed": [
+     "stalling",
+     "resistance",
+     "needless sacrifice"
+    ]
+   },
+   "upright": "Seeing differently by letting go of the usual position.",
+   "reversed": "Waiting that has become stalling.",
+   "symbolism": "A man hangs upside down by one foot from a living tree, calm, with a halo around his head: insight through suspension.",
+   "question": "What looks different from upside down?",
+   "perspectives": {
+    "mirror": "Where does surrender already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through new perspective, even slightly?"
+   },
+   "history": "The Major Arcana descend from the trump cards (trionfi) of 15th-century northern Italian decks, which were used for card games. Names and ordering varied by region before later standard patterns emerged; divinatory readings of these cards are documented from the late 18th century onward.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/major-12.webp"
+  },
+  {
+   "id": "major-13",
+   "number": 13,
+   "numeral": "XIII",
+   "name": "Death",
+   "arcana": "major",
+   "suit": null,
+   "rank": null,
+   "element": null,
+   "keywords": {
+    "upright": [
+     "endings",
+     "transformation",
+     "transition"
+    ],
+    "reversed": [
+     "resistance to change",
+     "stagnation",
+     "fear of endings"
+    ]
+   },
+   "upright": "An ending that clears space for transformation. In tarot this card is read symbolically, not literally.",
+   "reversed": "Clinging to what is already over.",
+   "symbolism": "A skeleton in armour rides a white horse carrying a black banner with a white rose; a sun rises between two towers: endings as transition.",
+   "question": "What is already ending, and what might it make room for?",
+   "perspectives": {
+    "mirror": "Where does endings already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through transformation, even slightly?"
+   },
+   "history": "The Major Arcana descend from the trump cards (trionfi) of 15th-century northern Italian decks, which were used for card games. Names and ordering varied by region before later standard patterns emerged; divinatory readings of these cards are documented from the late 18th century onward.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/major-13.webp"
+  },
+  {
+   "id": "major-14",
+   "number": 14,
+   "numeral": "XIV",
+   "name": "Temperance",
+   "arcana": "major",
+   "suit": null,
+   "rank": null,
+   "element": null,
+   "keywords": {
+    "upright": [
+     "balance",
+     "moderation",
+     "patience"
+    ],
+    "reversed": [
+     "excess",
+     "imbalance",
+     "haste"
+    ]
+   },
+   "upright": "Blending opposites patiently into something new.",
+   "reversed": "Extremes, impatience, or a mixture that will not settle.",
+   "symbolism": "An angel pours water between two cups, one foot on land and one in a pool: balance and gradual transformation.",
+   "question": "Where would moderation create more ease?",
+   "perspectives": {
+    "mirror": "Where does balance already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through moderation, even slightly?"
+   },
+   "history": "The Major Arcana descend from the trump cards (trionfi) of 15th-century northern Italian decks, which were used for card games. Names and ordering varied by region before later standard patterns emerged; divinatory readings of these cards are documented from the late 18th century onward.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/major-14.webp"
+  },
+  {
+   "id": "major-15",
+   "number": 15,
+   "numeral": "XV",
+   "name": "The Devil",
+   "arcana": "major",
+   "suit": null,
+   "rank": null,
+   "element": null,
+   "keywords": {
+    "upright": [
+     "attachment",
+     "compulsion",
+     "shadow"
+    ],
+    "reversed": [
+     "release",
+     "reclaiming power",
+     "awareness"
+    ]
+   },
+   "upright": "Feeling bound by habit, desire or fear.",
+   "reversed": "Recognising the chains and beginning to loosen them.",
+   "symbolism": "Two figures are chained to a pedestal beneath a horned figure, yet the collars are loose: bondage that is partly self-maintained.",
+   "question": "Which chain could you lift off yourself?",
+   "perspectives": {
+    "mirror": "Where does attachment already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through compulsion, even slightly?"
+   },
+   "history": "The Major Arcana descend from the trump cards (trionfi) of 15th-century northern Italian decks, which were used for card games. Names and ordering varied by region before later standard patterns emerged; divinatory readings of these cards are documented from the late 18th century onward.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/major-15.webp"
+  },
+  {
+   "id": "major-16",
+   "number": 16,
+   "numeral": "XVI",
+   "name": "The Tower",
+   "arcana": "major",
+   "suit": null,
+   "rank": null,
+   "element": null,
+   "keywords": {
+    "upright": [
+     "upheaval",
+     "revelation",
+     "sudden change"
+    ],
+    "reversed": [
+     "delayed collapse",
+     "fear of change",
+     "averted crisis"
+    ]
+   },
+   "upright": "Sudden disruption that exposes what was unstable.",
+   "reversed": "Delaying an inevitable shake-up, or a crisis narrowly passed.",
+   "symbolism": "Lightning strikes a tower on a crag, knocking off its crown as two figures fall: false structures brought down.",
+   "question": "What foundation needs to be rebuilt honestly?",
+   "perspectives": {
+    "mirror": "Where does upheaval already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through revelation, even slightly?"
+   },
+   "history": "The Major Arcana descend from the trump cards (trionfi) of 15th-century northern Italian decks, which were used for card games. Names and ordering varied by region before later standard patterns emerged; divinatory readings of these cards are documented from the late 18th century onward.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/major-16.webp"
+  },
+  {
+   "id": "major-17",
+   "number": 17,
+   "numeral": "XVII",
+   "name": "The Star",
+   "arcana": "major",
+   "suit": null,
+   "rank": null,
+   "element": null,
+   "keywords": {
+    "upright": [
+     "hope",
+     "renewal",
+     "serenity"
+    ],
+    "reversed": [
+     "despair",
+     "disconnection",
+     "lack of faith"
+    ]
+   },
+   "upright": "Calm hope and renewal after difficulty.",
+   "reversed": "Hope dimmed; feeling disconnected from what inspires you.",
+   "symbolism": "A figure kneels by a pool beneath one large star and seven smaller ones, pouring water onto land and into the pool: replenishment.",
+   "question": "What renews your sense of hope?",
+   "perspectives": {
+    "mirror": "Where does hope already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through renewal, even slightly?"
+   },
+   "history": "The Major Arcana descend from the trump cards (trionfi) of 15th-century northern Italian decks, which were used for card games. Names and ordering varied by region before later standard patterns emerged; divinatory readings of these cards are documented from the late 18th century onward.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/major-17.webp"
+  },
+  {
+   "id": "major-18",
+   "number": 18,
+   "numeral": "XVIII",
+   "name": "The Moon",
+   "arcana": "major",
+   "suit": null,
+   "rank": null,
+   "element": null,
+   "keywords": {
+    "upright": [
+     "uncertainty",
+     "intuition",
+     "illusion"
+    ],
+    "reversed": [
+     "clarity emerging",
+     "releasing fear",
+     "confusion"
+    ]
+   },
+   "upright": "Things are not as they seem; navigating by intuition through uncertainty.",
+   "reversed": "Confusion clearing, or fears being faced.",
+   "symbolism": "A dog and a wolf howl at the moon while a crayfish emerges from a pool; a path winds between two towers: the uncertain way through the unknown.",
+   "question": "Which fear is making the path look darker than it is?",
+   "perspectives": {
+    "mirror": "Where does uncertainty already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through intuition, even slightly?"
+   },
+   "history": "The Major Arcana descend from the trump cards (trionfi) of 15th-century northern Italian decks, which were used for card games. Names and ordering varied by region before later standard patterns emerged; divinatory readings of these cards are documented from the late 18th century onward.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/major-18.webp"
+  },
+  {
+   "id": "major-19",
+   "number": 19,
+   "numeral": "XIX",
+   "name": "The Sun",
+   "arcana": "major",
+   "suit": null,
+   "rank": null,
+   "element": null,
+   "keywords": {
+    "upright": [
+     "joy",
+     "vitality",
+     "clarity"
+    ],
+    "reversed": [
+     "temporary clouds",
+     "overconfidence",
+     "dimmed joy"
+    ]
+   },
+   "upright": "Warmth, success and uncomplicated joy.",
+   "reversed": "Joy partly obscured, or optimism that overlooks details.",
+   "symbolism": "A child rides a white horse beneath a radiant sun in front of sunflowers: vitality and openness.",
+   "question": "What brings you simple, uncomplicated joy?",
+   "perspectives": {
+    "mirror": "Where does joy already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through vitality, even slightly?"
+   },
+   "history": "The Major Arcana descend from the trump cards (trionfi) of 15th-century northern Italian decks, which were used for card games. Names and ordering varied by region before later standard patterns emerged; divinatory readings of these cards are documented from the late 18th century onward.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/major-19.webp"
+  },
+  {
+   "id": "major-20",
+   "number": 20,
+   "numeral": "XX",
+   "name": "Judgement",
+   "arcana": "major",
+   "suit": null,
+   "rank": null,
+   "element": null,
+   "keywords": {
+    "upright": [
+     "awakening",
+     "reckoning",
+     "calling"
+    ],
+    "reversed": [
+     "self-doubt",
+     "ignoring the call",
+     "harsh self-judgement"
+    ]
+   },
+   "upright": "A call to rise, reflect and answer a deeper purpose.",
+   "reversed": "Ignoring an inner call, or judging yourself too harshly.",
+   "symbolism": "An angel sounds a trumpet as figures rise with open arms: awakening and renewal.",
+   "question": "What is calling you, and what makes you hesitate to answer?",
+   "perspectives": {
+    "mirror": "Where does awakening already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through reckoning, even slightly?"
+   },
+   "history": "The Major Arcana descend from the trump cards (trionfi) of 15th-century northern Italian decks, which were used for card games. Names and ordering varied by region before later standard patterns emerged; divinatory readings of these cards are documented from the late 18th century onward.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/major-20.webp"
+  },
+  {
+   "id": "major-21",
+   "number": 21,
+   "numeral": "XXI",
+   "name": "The World",
+   "arcana": "major",
+   "suit": null,
+   "rank": null,
+   "element": null,
+   "keywords": {
+    "upright": [
+     "completion",
+     "integration",
+     "wholeness"
+    ],
+    "reversed": [
+     "incompletion",
+     "lacking closure",
+     "shortcuts"
+    ]
+   },
+   "upright": "A cycle completed; integration and accomplishment.",
+   "reversed": "Nearly there, but something remains unfinished.",
+   "symbolism": "A dancing figure inside a laurel wreath, with four figures in the corners: completion and wholeness.",
+   "question": "What needs closing before the next beginning?",
+   "perspectives": {
+    "mirror": "Where does completion already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through integration, even slightly?"
+   },
+   "history": "The Major Arcana descend from the trump cards (trionfi) of 15th-century northern Italian decks, which were used for card games. Names and ordering varied by region before later standard patterns emerged; divinatory readings of these cards are documented from the late 18th century onward.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/major-21.webp"
+  },
+  {
+   "id": "wands-01",
+   "number": 1,
+   "numeral": null,
+   "name": "Ace of Wands",
+   "arcana": "minor",
+   "suit": "wands",
+   "rank": "ace",
+   "element": "fire",
+   "keywords": {
+    "upright": [
+     "inspiration",
+     "new venture",
+     "spark"
+    ],
+    "reversed": [
+     "delay",
+     "lack of direction",
+     "false start"
+    ]
+   },
+   "upright": "A surge of creative energy and the impulse to begin something new.",
+   "reversed": "The spark is there but stalled: hesitation, scattered energy or a start postponed.",
+   "symbolism": "The Wands are traditionally linked with fire and with energy, ambition and creative drive. In modern numerological readings, the Ace is associated with new beginnings and pure potential.",
+   "question": "How might inspiration express itself through your energy right now?",
+   "perspectives": {
+    "mirror": "Where does inspiration already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through new venture, even slightly?"
+   },
+   "history": "The four suits derive from Italian playing-card suits: batons, cups, swords and coins. Fully illustrated scenes on every numbered card were popularised by the 1909 Smith-Waite deck.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/wands-01.webp"
+  },
+  {
+   "id": "wands-02",
+   "number": 2,
+   "numeral": null,
+   "name": "Two of Wands",
+   "arcana": "minor",
+   "suit": "wands",
+   "rank": "two",
+   "element": "fire",
+   "keywords": {
+    "upright": [
+     "planning",
+     "future vision",
+     "decisions"
+    ],
+    "reversed": [
+     "fear of change",
+     "playing safe",
+     "poor planning"
+    ]
+   },
+   "upright": "Standing at the edge of what you have built and planning where to go next.",
+   "reversed": "Plans stay on paper; comfort or fear keeps the wider world at a distance.",
+   "symbolism": "The Wands are traditionally linked with fire and with energy, ambition and creative drive. In modern numerological readings, the number 2 is associated with balance, partnership and choice.",
+   "question": "How might planning express itself through your energy right now?",
+   "perspectives": {
+    "mirror": "Where does planning already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through future vision, even slightly?"
+   },
+   "history": "The four suits derive from Italian playing-card suits: batons, cups, swords and coins. Fully illustrated scenes on every numbered card were popularised by the 1909 Smith-Waite deck.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/wands-02.webp"
+  },
+  {
+   "id": "wands-03",
+   "number": 3,
+   "numeral": null,
+   "name": "Three of Wands",
+   "arcana": "minor",
+   "suit": "wands",
+   "rank": "three",
+   "element": "fire",
+   "keywords": {
+    "upright": [
+     "expansion",
+     "foresight",
+     "progress"
+    ],
+    "reversed": [
+     "obstacles",
+     "delays",
+     "frustration"
+    ]
+   },
+   "upright": "Early efforts are paying off and the horizon is widening.",
+   "reversed": "Expected progress is slow; returns take longer than hoped.",
+   "symbolism": "The Wands are traditionally linked with fire and with energy, ambition and creative drive. In modern numerological readings, the number 3 is associated with growth and collaboration.",
+   "question": "How might expansion express itself through your energy right now?",
+   "perspectives": {
+    "mirror": "Where does expansion already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through foresight, even slightly?"
+   },
+   "history": "The four suits derive from Italian playing-card suits: batons, cups, swords and coins. Fully illustrated scenes on every numbered card were popularised by the 1909 Smith-Waite deck.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/wands-03.webp"
+  },
+  {
+   "id": "wands-04",
+   "number": 4,
+   "numeral": null,
+   "name": "Four of Wands",
+   "arcana": "minor",
+   "suit": "wands",
+   "rank": "four",
+   "element": "fire",
+   "keywords": {
+    "upright": [
+     "celebration",
+     "home",
+     "harmony"
+    ],
+    "reversed": [
+     "instability",
+     "transition",
+     "lack of support"
+    ]
+   },
+   "upright": "A milestone worth marking: stability, welcome and shared joy.",
+   "reversed": "Celebration feels hollow or unsettled; a sense of home is in flux.",
+   "symbolism": "The Wands are traditionally linked with fire and with energy, ambition and creative drive. In modern numerological readings, the number 4 is associated with stability and consolidation.",
+   "question": "How might celebration express itself through your energy right now?",
+   "perspectives": {
+    "mirror": "Where does celebration already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through home, even slightly?"
+   },
+   "history": "The four suits derive from Italian playing-card suits: batons, cups, swords and coins. Fully illustrated scenes on every numbered card were popularised by the 1909 Smith-Waite deck.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/wands-04.webp"
+  },
+  {
+   "id": "wands-05",
+   "number": 5,
+   "numeral": null,
+   "name": "Five of Wands",
+   "arcana": "minor",
+   "suit": "wands",
+   "rank": "five",
+   "element": "fire",
+   "keywords": {
+    "upright": [
+     "competition",
+     "conflict",
+     "friction"
+    ],
+    "reversed": [
+     "avoiding conflict",
+     "resolution",
+     "inner tension"
+    ]
+   },
+   "upright": "Clashing ideas and rivalry: friction that can sharpen or exhaust.",
+   "reversed": "Conflict is easing, or being avoided at the cost of honesty.",
+   "symbolism": "The Wands are traditionally linked with fire and with energy, ambition and creative drive. In modern numerological readings, the number 5 is associated with conflict, loss or disruption.",
+   "question": "How might competition express itself through your energy right now?",
+   "perspectives": {
+    "mirror": "Where does competition already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through conflict, even slightly?"
+   },
+   "history": "The four suits derive from Italian playing-card suits: batons, cups, swords and coins. Fully illustrated scenes on every numbered card were popularised by the 1909 Smith-Waite deck.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/wands-05.webp"
+  },
+  {
+   "id": "wands-06",
+   "number": 6,
+   "numeral": null,
+   "name": "Six of Wands",
+   "arcana": "minor",
+   "suit": "wands",
+   "rank": "six",
+   "element": "fire",
+   "keywords": {
+    "upright": [
+     "recognition",
+     "success",
+     "confidence"
+    ],
+    "reversed": [
+     "need for approval",
+     "fall from grace",
+     "private achievement"
+    ]
+   },
+   "upright": "Public recognition and the confidence that comes from a visible win.",
+   "reversed": "Craving approval, or success that goes unseen; check the source of your confidence.",
+   "symbolism": "The Wands are traditionally linked with fire and with energy, ambition and creative drive. In modern numerological readings, the number 6 is associated with harmony, exchange and transition.",
+   "question": "How might recognition express itself through your energy right now?",
+   "perspectives": {
+    "mirror": "Where does recognition already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through success, even slightly?"
+   },
+   "history": "The four suits derive from Italian playing-card suits: batons, cups, swords and coins. Fully illustrated scenes on every numbered card were popularised by the 1909 Smith-Waite deck.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/wands-06.webp"
+  },
+  {
+   "id": "wands-07",
+   "number": 7,
+   "numeral": null,
+   "name": "Seven of Wands",
+   "arcana": "minor",
+   "suit": "wands",
+   "rank": "seven",
+   "element": "fire",
+   "keywords": {
+    "upright": [
+     "perseverance",
+     "defence",
+     "conviction"
+    ],
+    "reversed": [
+     "overwhelm",
+     "giving up",
+     "defensiveness"
+    ]
+   },
+   "upright": "Holding your position under pressure because you believe in it.",
+   "reversed": "Worn down by constant challenge; defensiveness where openness may serve better.",
+   "symbolism": "The Wands are traditionally linked with fire and with energy, ambition and creative drive. In modern numerological readings, the number 7 is associated with reflection, assessment and testing.",
+   "question": "How might perseverance express itself through your energy right now?",
+   "perspectives": {
+    "mirror": "Where does perseverance already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through defence, even slightly?"
+   },
+   "history": "The four suits derive from Italian playing-card suits: batons, cups, swords and coins. Fully illustrated scenes on every numbered card were popularised by the 1909 Smith-Waite deck.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/wands-07.webp"
+  },
+  {
+   "id": "wands-08",
+   "number": 8,
+   "numeral": null,
+   "name": "Eight of Wands",
+   "arcana": "minor",
+   "suit": "wands",
+   "rank": "eight",
+   "element": "fire",
+   "keywords": {
+    "upright": [
+     "momentum",
+     "speed",
+     "movement"
+    ],
+    "reversed": [
+     "delays",
+     "frustration",
+     "waiting"
+    ]
+   },
+   "upright": "Things move quickly: news, travel and rapid developments.",
+   "reversed": "Momentum scatters; delays, or rushing ahead without aim.",
+   "symbolism": "The Wands are traditionally linked with fire and with energy, ambition and creative drive. In modern numerological readings, the number 8 is associated with movement, effort and mastery.",
+   "question": "How might momentum express itself through your energy right now?",
+   "perspectives": {
+    "mirror": "Where does momentum already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through speed, even slightly?"
+   },
+   "history": "The four suits derive from Italian playing-card suits: batons, cups, swords and coins. Fully illustrated scenes on every numbered card were popularised by the 1909 Smith-Waite deck.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/wands-08.webp"
+  },
+  {
+   "id": "wands-09",
+   "number": 9,
+   "numeral": null,
+   "name": "Nine of Wands",
+   "arcana": "minor",
+   "suit": "wands",
+   "rank": "nine",
+   "element": "fire",
+   "keywords": {
+    "upright": [
+     "resilience",
+     "persistence",
+     "boundaries"
+    ],
+    "reversed": [
+     "exhaustion",
+     "suspicion",
+     "rigidity"
+    ]
+   },
+   "upright": "Battle-worn but still standing; one more push with lessons learned.",
+   "reversed": "Guardedness becomes exhaustion; it may be time to accept support.",
+   "symbolism": "The Wands are traditionally linked with fire and with energy, ambition and creative drive. In modern numerological readings, the number 9 is associated with culmination nearing completion.",
+   "question": "How might resilience express itself through your energy right now?",
+   "perspectives": {
+    "mirror": "Where does resilience already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through persistence, even slightly?"
+   },
+   "history": "The four suits derive from Italian playing-card suits: batons, cups, swords and coins. Fully illustrated scenes on every numbered card were popularised by the 1909 Smith-Waite deck.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/wands-09.webp"
+  },
+  {
+   "id": "wands-10",
+   "number": 10,
+   "numeral": null,
+   "name": "Ten of Wands",
+   "arcana": "minor",
+   "suit": "wands",
+   "rank": "ten",
+   "element": "fire",
+   "keywords": {
+    "upright": [
+     "burden",
+     "responsibility",
+     "effort"
+    ],
+    "reversed": [
+     "release",
+     "delegation",
+     "breaking point"
+    ]
+   },
+   "upright": "Carrying too much: success that has turned into heavy obligation.",
+   "reversed": "Putting down what is not yours to carry, or nearing breaking point.",
+   "symbolism": "The Wands are traditionally linked with fire and with energy, ambition and creative drive. In modern numerological readings, the number 10 is associated with completion and the end of a cycle.",
+   "question": "How might burden express itself through your energy right now?",
+   "perspectives": {
+    "mirror": "Where does burden already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through responsibility, even slightly?"
+   },
+   "history": "The four suits derive from Italian playing-card suits: batons, cups, swords and coins. Fully illustrated scenes on every numbered card were popularised by the 1909 Smith-Waite deck.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/wands-10.webp"
+  },
+  {
+   "id": "wands-11",
+   "number": 11,
+   "numeral": null,
+   "name": "Page of Wands",
+   "arcana": "minor",
+   "suit": "wands",
+   "rank": "page",
+   "element": "fire",
+   "keywords": {
+    "upright": [
+     "curiosity",
+     "enthusiasm",
+     "discovery"
+    ],
+    "reversed": [
+     "impatience",
+     "lack of direction",
+     "setbacks"
+    ]
+   },
+   "upright": "An eager messenger of ideas, exploring a passion without knowing where it leads.",
+   "reversed": "Enthusiasm without follow-through; ideas that fizzle before they take shape.",
+   "symbolism": "The Wands are traditionally linked with fire and with energy, ambition and creative drive. As a court card, the Page is often read as a person, a role or an attitude expressing curiosity and the student's mind.",
+   "question": "How might curiosity express itself through your energy right now?",
+   "perspectives": {
+    "mirror": "Where does curiosity already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through enthusiasm, even slightly?"
+   },
+   "history": "The four suits derive from Italian playing-card suits: batons, cups, swords and coins. Fully illustrated scenes on every numbered card were popularised by the 1909 Smith-Waite deck.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/wands-11.webp"
+  },
+  {
+   "id": "wands-12",
+   "number": 12,
+   "numeral": null,
+   "name": "Knight of Wands",
+   "arcana": "minor",
+   "suit": "wands",
+   "rank": "knight",
+   "element": "fire",
+   "keywords": {
+    "upright": [
+     "action",
+     "adventure",
+     "boldness"
+    ],
+    "reversed": [
+     "haste",
+     "recklessness",
+     "frustration"
+    ]
+   },
+   "upright": "Charging ahead with passion and charm, ready for adventure.",
+   "reversed": "Impulsiveness and restlessness; energy that burns out or misfires.",
+   "symbolism": "The Wands are traditionally linked with fire and with energy, ambition and creative drive. As a court card, the Knight is often read as a person, a role or an attitude expressing action and pursuit.",
+   "question": "How might action express itself through your energy right now?",
+   "perspectives": {
+    "mirror": "Where does action already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through adventure, even slightly?"
+   },
+   "history": "The four suits derive from Italian playing-card suits: batons, cups, swords and coins. Fully illustrated scenes on every numbered card were popularised by the 1909 Smith-Waite deck.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/wands-12.webp"
+  },
+  {
+   "id": "wands-13",
+   "number": 13,
+   "numeral": null,
+   "name": "Queen of Wands",
+   "arcana": "minor",
+   "suit": "wands",
+   "rank": "queen",
+   "element": "fire",
+   "keywords": {
+    "upright": [
+     "confidence",
+     "warmth",
+     "determination"
+    ],
+    "reversed": [
+     "self-doubt",
+     "jealousy",
+     "demanding"
+    ]
+   },
+   "upright": "Self-assured, warm and magnetic: leading through presence.",
+   "reversed": "Confidence turns brittle; insecurity may show up as control or envy.",
+   "symbolism": "The Wands are traditionally linked with fire and with energy, ambition and creative drive. As a court card, the Queen is often read as a person, a role or an attitude expressing inner mastery and nurture.",
+   "question": "How might confidence express itself through your energy right now?",
+   "perspectives": {
+    "mirror": "Where does confidence already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through warmth, even slightly?"
+   },
+   "history": "The four suits derive from Italian playing-card suits: batons, cups, swords and coins. Fully illustrated scenes on every numbered card were popularised by the 1909 Smith-Waite deck.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/wands-13.webp"
+  },
+  {
+   "id": "wands-14",
+   "number": 14,
+   "numeral": null,
+   "name": "King of Wands",
+   "arcana": "minor",
+   "suit": "wands",
+   "rank": "king",
+   "element": "fire",
+   "keywords": {
+    "upright": [
+     "vision",
+     "leadership",
+     "enterprise"
+    ],
+    "reversed": [
+     "impulsiveness",
+     "overbearing",
+     "high expectations"
+    ]
+   },
+   "upright": "A visionary who turns ideas into direction for others.",
+   "reversed": "Vision without patience; leadership that becomes domineering.",
+   "symbolism": "The Wands are traditionally linked with fire and with energy, ambition and creative drive. As a court card, the King is often read as a person, a role or an attitude expressing outer mastery and leadership.",
+   "question": "How might vision express itself through your energy right now?",
+   "perspectives": {
+    "mirror": "Where does vision already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through leadership, even slightly?"
+   },
+   "history": "The four suits derive from Italian playing-card suits: batons, cups, swords and coins. Fully illustrated scenes on every numbered card were popularised by the 1909 Smith-Waite deck.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/wands-14.webp"
+  },
+  {
+   "id": "cups-01",
+   "number": 1,
+   "numeral": null,
+   "name": "Ace of Cups",
+   "arcana": "minor",
+   "suit": "cups",
+   "rank": "ace",
+   "element": "water",
+   "keywords": {
+    "upright": [
+     "new feelings",
+     "compassion",
+     "emotional opening"
+    ],
+    "reversed": [
+     "blocked emotion",
+     "emptiness",
+     "repression"
+    ]
+   },
+   "upright": "An overflowing beginning in love, friendship or emotional life.",
+   "reversed": "Feelings held back, or poured out where they cannot be received.",
+   "symbolism": "The Cups are traditionally linked with water and with emotion, relationships and intuition. In modern numerological readings, the Ace is associated with new beginnings and pure potential.",
+   "question": "How might new feelings express itself through your emotion right now?",
+   "perspectives": {
+    "mirror": "Where does new feelings already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through compassion, even slightly?"
+   },
+   "history": "The four suits derive from Italian playing-card suits: batons, cups, swords and coins. Fully illustrated scenes on every numbered card were popularised by the 1909 Smith-Waite deck.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/cups-01.webp"
+  },
+  {
+   "id": "cups-02",
+   "number": 2,
+   "numeral": null,
+   "name": "Two of Cups",
+   "arcana": "minor",
+   "suit": "cups",
+   "rank": "two",
+   "element": "water",
+   "keywords": {
+    "upright": [
+     "partnership",
+     "mutual attraction",
+     "connection"
+    ],
+    "reversed": [
+     "imbalance",
+     "disconnection",
+     "tension"
+    ]
+   },
+   "upright": "A meeting of equals: mutual respect and connection.",
+   "reversed": "A bond strained by imbalance or miscommunication.",
+   "symbolism": "The Cups are traditionally linked with water and with emotion, relationships and intuition. In modern numerological readings, the number 2 is associated with balance, partnership and choice.",
+   "question": "How might partnership express itself through your emotion right now?",
+   "perspectives": {
+    "mirror": "Where does partnership already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through mutual attraction, even slightly?"
+   },
+   "history": "The four suits derive from Italian playing-card suits: batons, cups, swords and coins. Fully illustrated scenes on every numbered card were popularised by the 1909 Smith-Waite deck.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/cups-02.webp"
+  },
+  {
+   "id": "cups-03",
+   "number": 3,
+   "numeral": null,
+   "name": "Three of Cups",
+   "arcana": "minor",
+   "suit": "cups",
+   "rank": "three",
+   "element": "water",
+   "keywords": {
+    "upright": [
+     "friendship",
+     "celebration",
+     "community"
+    ],
+    "reversed": [
+     "overindulgence",
+     "gossip",
+     "isolation"
+    ]
+   },
+   "upright": "Shared joy, friendship and the support of a circle.",
+   "reversed": "Social excess, or feeling left out of the circle.",
+   "symbolism": "The Cups are traditionally linked with water and with emotion, relationships and intuition. In modern numerological readings, the number 3 is associated with growth and collaboration.",
+   "question": "How might friendship express itself through your emotion right now?",
+   "perspectives": {
+    "mirror": "Where does friendship already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through celebration, even slightly?"
+   },
+   "history": "The four suits derive from Italian playing-card suits: batons, cups, swords and coins. Fully illustrated scenes on every numbered card were popularised by the 1909 Smith-Waite deck.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/cups-03.webp"
+  },
+  {
+   "id": "cups-04",
+   "number": 4,
+   "numeral": null,
+   "name": "Four of Cups",
+   "arcana": "minor",
+   "suit": "cups",
+   "rank": "four",
+   "element": "water",
+   "keywords": {
+    "upright": [
+     "apathy",
+     "contemplation",
+     "re-evaluation"
+    ],
+    "reversed": [
+     "renewed interest",
+     "acceptance",
+     "withdrawal"
+    ]
+   },
+   "upright": "Absorbed in what is missing, you may overlook what is offered.",
+   "reversed": "Emerging from withdrawal, or choosing retreat with intention.",
+   "symbolism": "The Cups are traditionally linked with water and with emotion, relationships and intuition. In modern numerological readings, the number 4 is associated with stability and consolidation.",
+   "question": "How might apathy express itself through your emotion right now?",
+   "perspectives": {
+    "mirror": "Where does apathy already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through contemplation, even slightly?"
+   },
+   "history": "The four suits derive from Italian playing-card suits: batons, cups, swords and coins. Fully illustrated scenes on every numbered card were popularised by the 1909 Smith-Waite deck.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/cups-04.webp"
+  },
+  {
+   "id": "cups-05",
+   "number": 5,
+   "numeral": null,
+   "name": "Five of Cups",
+   "arcana": "minor",
+   "suit": "cups",
+   "rank": "five",
+   "element": "water",
+   "keywords": {
+    "upright": [
+     "loss",
+     "regret",
+     "grief"
+    ],
+    "reversed": [
+     "acceptance",
+     "moving on",
+     "forgiveness"
+    ]
+   },
+   "upright": "Focused on what has spilled while something still stands behind you.",
+   "reversed": "Turning around: beginning to accept loss and notice what endures.",
+   "symbolism": "The Cups are traditionally linked with water and with emotion, relationships and intuition. In modern numerological readings, the number 5 is associated with conflict, loss or disruption.",
+   "question": "How might loss express itself through your emotion right now?",
+   "perspectives": {
+    "mirror": "Where does loss already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through regret, even slightly?"
+   },
+   "history": "The four suits derive from Italian playing-card suits: batons, cups, swords and coins. Fully illustrated scenes on every numbered card were popularised by the 1909 Smith-Waite deck.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/cups-05.webp"
+  },
+  {
+   "id": "cups-06",
+   "number": 6,
+   "numeral": null,
+   "name": "Six of Cups",
+   "arcana": "minor",
+   "suit": "cups",
+   "rank": "six",
+   "element": "water",
+   "keywords": {
+    "upright": [
+     "nostalgia",
+     "innocence",
+     "memory"
+    ],
+    "reversed": [
+     "stuck in the past",
+     "idealising",
+     "moving forward"
+    ]
+   },
+   "upright": "Memories, kindness and the comfort of the familiar.",
+   "reversed": "The past holds you too tightly, or is finally being released.",
+   "symbolism": "The Cups are traditionally linked with water and with emotion, relationships and intuition. In modern numerological readings, the number 6 is associated with harmony, exchange and transition.",
+   "question": "How might nostalgia express itself through your emotion right now?",
+   "perspectives": {
+    "mirror": "Where does nostalgia already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through innocence, even slightly?"
+   },
+   "history": "The four suits derive from Italian playing-card suits: batons, cups, swords and coins. Fully illustrated scenes on every numbered card were popularised by the 1909 Smith-Waite deck.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/cups-06.webp"
+  },
+  {
+   "id": "cups-07",
+   "number": 7,
+   "numeral": null,
+   "name": "Seven of Cups",
+   "arcana": "minor",
+   "suit": "cups",
+   "rank": "seven",
+   "element": "water",
+   "keywords": {
+    "upright": [
+     "choices",
+     "illusion",
+     "fantasy"
+    ],
+    "reversed": [
+     "clarity",
+     "decision",
+     "alignment"
+    ]
+   },
+   "upright": "Many tempting options, not all of them real.",
+   "reversed": "The fog lifts: fewer illusions and a clearer choice.",
+   "symbolism": "The Cups are traditionally linked with water and with emotion, relationships and intuition. In modern numerological readings, the number 7 is associated with reflection, assessment and testing.",
+   "question": "How might choices express itself through your emotion right now?",
+   "perspectives": {
+    "mirror": "Where does choices already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through illusion, even slightly?"
+   },
+   "history": "The four suits derive from Italian playing-card suits: batons, cups, swords and coins. Fully illustrated scenes on every numbered card were popularised by the 1909 Smith-Waite deck.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/cups-07.webp"
+  },
+  {
+   "id": "cups-08",
+   "number": 8,
+   "numeral": null,
+   "name": "Eight of Cups",
+   "arcana": "minor",
+   "suit": "cups",
+   "rank": "eight",
+   "element": "water",
+   "keywords": {
+    "upright": [
+     "walking away",
+     "seeking meaning",
+     "withdrawal"
+    ],
+    "reversed": [
+     "fear of change",
+     "drifting",
+     "staying put"
+    ]
+   },
+   "upright": "Leaving behind what no longer fulfils, even if it once mattered.",
+   "reversed": "Hesitating at the threshold; staying out of fear, or leaving without purpose.",
+   "symbolism": "The Cups are traditionally linked with water and with emotion, relationships and intuition. In modern numerological readings, the number 8 is associated with movement, effort and mastery.",
+   "question": "How might walking away express itself through your emotion right now?",
+   "perspectives": {
+    "mirror": "Where does walking away already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through seeking meaning, even slightly?"
+   },
+   "history": "The four suits derive from Italian playing-card suits: batons, cups, swords and coins. Fully illustrated scenes on every numbered card were popularised by the 1909 Smith-Waite deck.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/cups-08.webp"
+  },
+  {
+   "id": "cups-09",
+   "number": 9,
+   "numeral": null,
+   "name": "Nine of Cups",
+   "arcana": "minor",
+   "suit": "cups",
+   "rank": "nine",
+   "element": "water",
+   "keywords": {
+    "upright": [
+     "contentment",
+     "satisfaction",
+     "wishes"
+    ],
+    "reversed": [
+     "smugness",
+     "dissatisfaction",
+     "materialism"
+    ]
+   },
+   "upright": "Emotional satisfaction: a wish recognised or fulfilled.",
+   "reversed": "Satisfaction that feels thin, or comfort that stops growth.",
+   "symbolism": "The Cups are traditionally linked with water and with emotion, relationships and intuition. In modern numerological readings, the number 9 is associated with culmination nearing completion.",
+   "question": "How might contentment express itself through your emotion right now?",
+   "perspectives": {
+    "mirror": "Where does contentment already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through satisfaction, even slightly?"
+   },
+   "history": "The four suits derive from Italian playing-card suits: batons, cups, swords and coins. Fully illustrated scenes on every numbered card were popularised by the 1909 Smith-Waite deck.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/cups-09.webp"
+  },
+  {
+   "id": "cups-10",
+   "number": 10,
+   "numeral": null,
+   "name": "Ten of Cups",
+   "arcana": "minor",
+   "suit": "cups",
+   "rank": "ten",
+   "element": "water",
+   "keywords": {
+    "upright": [
+     "harmony",
+     "family",
+     "fulfilment"
+    ],
+    "reversed": [
+     "disconnection",
+     "misaligned values",
+     "strained home"
+    ]
+   },
+   "upright": "Lasting emotional fulfilment and a sense of belonging.",
+   "reversed": "The picture of harmony and the reality do not quite match.",
+   "symbolism": "The Cups are traditionally linked with water and with emotion, relationships and intuition. In modern numerological readings, the number 10 is associated with completion and the end of a cycle.",
+   "question": "How might harmony express itself through your emotion right now?",
+   "perspectives": {
+    "mirror": "Where does harmony already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through family, even slightly?"
+   },
+   "history": "The four suits derive from Italian playing-card suits: batons, cups, swords and coins. Fully illustrated scenes on every numbered card were popularised by the 1909 Smith-Waite deck.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/cups-10.webp"
+  },
+  {
+   "id": "cups-11",
+   "number": 11,
+   "numeral": null,
+   "name": "Page of Cups",
+   "arcana": "minor",
+   "suit": "cups",
+   "rank": "page",
+   "element": "water",
+   "keywords": {
+    "upright": [
+     "sensitivity",
+     "creative message",
+     "curiosity"
+    ],
+    "reversed": [
+     "emotional immaturity",
+     "insecurity",
+     "blocked creativity"
+    ]
+   },
+   "upright": "A gentle, surprising message from the imagination or the heart.",
+   "reversed": "Moodiness, or a creative impulse not taken seriously.",
+   "symbolism": "The Cups are traditionally linked with water and with emotion, relationships and intuition. As a court card, the Page is often read as a person, a role or an attitude expressing curiosity and the student's mind.",
+   "question": "How might sensitivity express itself through your emotion right now?",
+   "perspectives": {
+    "mirror": "Where does sensitivity already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through creative message, even slightly?"
+   },
+   "history": "The four suits derive from Italian playing-card suits: batons, cups, swords and coins. Fully illustrated scenes on every numbered card were popularised by the 1909 Smith-Waite deck.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/cups-11.webp"
+  },
+  {
+   "id": "cups-12",
+   "number": 12,
+   "numeral": null,
+   "name": "Knight of Cups",
+   "arcana": "minor",
+   "suit": "cups",
+   "rank": "knight",
+   "element": "water",
+   "keywords": {
+    "upright": [
+     "romance",
+     "idealism",
+     "following the heart"
+    ],
+    "reversed": [
+     "moodiness",
+     "unrealistic expectations",
+     "jealousy"
+    ]
+   },
+   "upright": "Following an ideal or a feeling with grace and charm.",
+   "reversed": "Idealism meets reality; promises that lack substance.",
+   "symbolism": "The Cups are traditionally linked with water and with emotion, relationships and intuition. As a court card, the Knight is often read as a person, a role or an attitude expressing action and pursuit.",
+   "question": "How might romance express itself through your emotion right now?",
+   "perspectives": {
+    "mirror": "Where does romance already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through idealism, even slightly?"
+   },
+   "history": "The four suits derive from Italian playing-card suits: batons, cups, swords and coins. Fully illustrated scenes on every numbered card were popularised by the 1909 Smith-Waite deck.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/cups-12.webp"
+  },
+  {
+   "id": "cups-13",
+   "number": 13,
+   "numeral": null,
+   "name": "Queen of Cups",
+   "arcana": "minor",
+   "suit": "cups",
+   "rank": "queen",
+   "element": "water",
+   "keywords": {
+    "upright": [
+     "compassion",
+     "intuition",
+     "emotional security"
+    ],
+    "reversed": [
+     "overwhelm",
+     "codependence",
+     "insecurity"
+    ]
+   },
+   "upright": "Deep empathy held with steadiness: caring without drowning.",
+   "reversed": "Absorbing others' feelings until your own are lost.",
+   "symbolism": "The Cups are traditionally linked with water and with emotion, relationships and intuition. As a court card, the Queen is often read as a person, a role or an attitude expressing inner mastery and nurture.",
+   "question": "How might compassion express itself through your emotion right now?",
+   "perspectives": {
+    "mirror": "Where does compassion already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through intuition, even slightly?"
+   },
+   "history": "The four suits derive from Italian playing-card suits: batons, cups, swords and coins. Fully illustrated scenes on every numbered card were popularised by the 1909 Smith-Waite deck.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/cups-13.webp"
+  },
+  {
+   "id": "cups-14",
+   "number": 14,
+   "numeral": null,
+   "name": "King of Cups",
+   "arcana": "minor",
+   "suit": "cups",
+   "rank": "king",
+   "element": "water",
+   "keywords": {
+    "upright": [
+     "emotional balance",
+     "diplomacy",
+     "calm"
+    ],
+    "reversed": [
+     "manipulation",
+     "moodiness",
+     "suppression"
+    ]
+   },
+   "upright": "Calm mastery of feeling; staying generous under pressure.",
+   "reversed": "Control of emotion tips into suppression or quiet manipulation.",
+   "symbolism": "The Cups are traditionally linked with water and with emotion, relationships and intuition. As a court card, the King is often read as a person, a role or an attitude expressing outer mastery and leadership.",
+   "question": "How might emotional balance express itself through your emotion right now?",
+   "perspectives": {
+    "mirror": "Where does emotional balance already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through diplomacy, even slightly?"
+   },
+   "history": "The four suits derive from Italian playing-card suits: batons, cups, swords and coins. Fully illustrated scenes on every numbered card were popularised by the 1909 Smith-Waite deck.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/cups-14.webp"
+  },
+  {
+   "id": "swords-01",
+   "number": 1,
+   "numeral": null,
+   "name": "Ace of Swords",
+   "arcana": "minor",
+   "suit": "swords",
+   "rank": "ace",
+   "element": "air",
+   "keywords": {
+    "upright": [
+     "clarity",
+     "breakthrough",
+     "truth"
+    ],
+    "reversed": [
+     "confusion",
+     "miscommunication",
+     "clouded judgement"
+    ]
+   },
+   "upright": "A clear thought cuts through confusion.",
+   "reversed": "Clarity is blurred; words cut in the wrong direction.",
+   "symbolism": "The Swords are traditionally linked with air and with thought, truth and conflict. In modern numerological readings, the Ace is associated with new beginnings and pure potential.",
+   "question": "How might clarity express itself through your thought right now?",
+   "perspectives": {
+    "mirror": "Where does clarity already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through breakthrough, even slightly?"
+   },
+   "history": "The four suits derive from Italian playing-card suits: batons, cups, swords and coins. Fully illustrated scenes on every numbered card were popularised by the 1909 Smith-Waite deck.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/swords-01.webp"
+  },
+  {
+   "id": "swords-02",
+   "number": 2,
+   "numeral": null,
+   "name": "Two of Swords",
+   "arcana": "minor",
+   "suit": "swords",
+   "rank": "two",
+   "element": "air",
+   "keywords": {
+    "upright": [
+     "stalemate",
+     "difficult choice",
+     "avoidance"
+    ],
+    "reversed": [
+     "indecision",
+     "information overload",
+     "release"
+    ]
+   },
+   "upright": "A choice postponed by keeping your eyes closed.",
+   "reversed": "Overwhelm at the impasse, or the moment the blindfold comes off.",
+   "symbolism": "The Swords are traditionally linked with air and with thought, truth and conflict. In modern numerological readings, the number 2 is associated with balance, partnership and choice.",
+   "question": "How might stalemate express itself through your thought right now?",
+   "perspectives": {
+    "mirror": "Where does stalemate already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through difficult choice, even slightly?"
+   },
+   "history": "The four suits derive from Italian playing-card suits: batons, cups, swords and coins. Fully illustrated scenes on every numbered card were popularised by the 1909 Smith-Waite deck.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/swords-02.webp"
+  },
+  {
+   "id": "swords-03",
+   "number": 3,
+   "numeral": null,
+   "name": "Three of Swords",
+   "arcana": "minor",
+   "suit": "swords",
+   "rank": "three",
+   "element": "air",
+   "keywords": {
+    "upright": [
+     "heartbreak",
+     "sorrow",
+     "painful truth"
+    ],
+    "reversed": [
+     "recovery",
+     "release",
+     "forgiveness"
+    ]
+   },
+   "upright": "A painful truth or sorrow that has to be felt.",
+   "reversed": "Healing begins as hurt is acknowledged and released.",
+   "symbolism": "The Swords are traditionally linked with air and with thought, truth and conflict. In modern numerological readings, the number 3 is associated with growth and collaboration.",
+   "question": "How might heartbreak express itself through your thought right now?",
+   "perspectives": {
+    "mirror": "Where does heartbreak already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through sorrow, even slightly?"
+   },
+   "history": "The four suits derive from Italian playing-card suits: batons, cups, swords and coins. Fully illustrated scenes on every numbered card were popularised by the 1909 Smith-Waite deck.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/swords-03.webp"
+  },
+  {
+   "id": "swords-04",
+   "number": 4,
+   "numeral": null,
+   "name": "Four of Swords",
+   "arcana": "minor",
+   "suit": "swords",
+   "rank": "four",
+   "element": "air",
+   "keywords": {
+    "upright": [
+     "rest",
+     "recovery",
+     "contemplation"
+    ],
+    "reversed": [
+     "restlessness",
+     "burnout",
+     "stagnation"
+    ]
+   },
+   "upright": "A necessary pause to rest and gather strength.",
+   "reversed": "Resisting rest, or rest that has become avoidance.",
+   "symbolism": "The Swords are traditionally linked with air and with thought, truth and conflict. In modern numerological readings, the number 4 is associated with stability and consolidation.",
+   "question": "How might rest express itself through your thought right now?",
+   "perspectives": {
+    "mirror": "Where does rest already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through recovery, even slightly?"
+   },
+   "history": "The four suits derive from Italian playing-card suits: batons, cups, swords and coins. Fully illustrated scenes on every numbered card were popularised by the 1909 Smith-Waite deck.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/swords-04.webp"
+  },
+  {
+   "id": "swords-05",
+   "number": 5,
+   "numeral": null,
+   "name": "Five of Swords",
+   "arcana": "minor",
+   "suit": "swords",
+   "rank": "five",
+   "element": "air",
+   "keywords": {
+    "upright": [
+     "conflict",
+     "winning at a cost",
+     "tension"
+    ],
+    "reversed": [
+     "reconciliation",
+     "making amends",
+     "lingering resentment"
+    ]
+   },
+   "upright": "A victory that costs more than it wins.",
+   "reversed": "A chance to repair what the conflict damaged.",
+   "symbolism": "The Swords are traditionally linked with air and with thought, truth and conflict. In modern numerological readings, the number 5 is associated with conflict, loss or disruption.",
+   "question": "How might conflict express itself through your thought right now?",
+   "perspectives": {
+    "mirror": "Where does conflict already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through winning at a cost, even slightly?"
+   },
+   "history": "The four suits derive from Italian playing-card suits: batons, cups, swords and coins. Fully illustrated scenes on every numbered card were popularised by the 1909 Smith-Waite deck.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/swords-05.webp"
+  },
+  {
+   "id": "swords-06",
+   "number": 6,
+   "numeral": null,
+   "name": "Six of Swords",
+   "arcana": "minor",
+   "suit": "swords",
+   "rank": "six",
+   "element": "air",
+   "keywords": {
+    "upright": [
+     "transition",
+     "moving on",
+     "passage"
+    ],
+    "reversed": [
+     "resistance to change",
+     "unfinished business",
+     "turbulence"
+    ]
+   },
+   "upright": "Leaving troubled waters for calmer ones.",
+   "reversed": "The crossing is delayed, or old baggage comes along.",
+   "symbolism": "The Swords are traditionally linked with air and with thought, truth and conflict. In modern numerological readings, the number 6 is associated with harmony, exchange and transition.",
+   "question": "How might transition express itself through your thought right now?",
+   "perspectives": {
+    "mirror": "Where does transition already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through moving on, even slightly?"
+   },
+   "history": "The four suits derive from Italian playing-card suits: batons, cups, swords and coins. Fully illustrated scenes on every numbered card were popularised by the 1909 Smith-Waite deck.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/swords-06.webp"
+  },
+  {
+   "id": "swords-07",
+   "number": 7,
+   "numeral": null,
+   "name": "Seven of Swords",
+   "arcana": "minor",
+   "suit": "swords",
+   "rank": "seven",
+   "element": "air",
+   "keywords": {
+    "upright": [
+     "strategy",
+     "stealth",
+     "secrecy"
+    ],
+    "reversed": [
+     "confession",
+     "conscience",
+     "coming to light"
+    ]
+   },
+   "upright": "Working alone and strategically, perhaps not entirely openly.",
+   "reversed": "What was hidden comes to light; a call to honesty.",
+   "symbolism": "The Swords are traditionally linked with air and with thought, truth and conflict. In modern numerological readings, the number 7 is associated with reflection, assessment and testing.",
+   "question": "How might strategy express itself through your thought right now?",
+   "perspectives": {
+    "mirror": "Where does strategy already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through stealth, even slightly?"
+   },
+   "history": "The four suits derive from Italian playing-card suits: batons, cups, swords and coins. Fully illustrated scenes on every numbered card were popularised by the 1909 Smith-Waite deck.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/swords-07.webp"
+  },
+  {
+   "id": "swords-08",
+   "number": 8,
+   "numeral": null,
+   "name": "Eight of Swords",
+   "arcana": "minor",
+   "suit": "swords",
+   "rank": "eight",
+   "element": "air",
+   "keywords": {
+    "upright": [
+     "restriction",
+     "self-limitation",
+     "feeling trapped"
+    ],
+    "reversed": [
+     "release",
+     "new perspective",
+     "self-acceptance"
+    ]
+   },
+   "upright": "Feeling trapped by circumstances that may be looser than they seem.",
+   "reversed": "Recognising the way out was partly a matter of perspective.",
+   "symbolism": "The Swords are traditionally linked with air and with thought, truth and conflict. In modern numerological readings, the number 8 is associated with movement, effort and mastery.",
+   "question": "How might restriction express itself through your thought right now?",
+   "perspectives": {
+    "mirror": "Where does restriction already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through self-limitation, even slightly?"
+   },
+   "history": "The four suits derive from Italian playing-card suits: batons, cups, swords and coins. Fully illustrated scenes on every numbered card were popularised by the 1909 Smith-Waite deck.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/swords-08.webp"
+  },
+  {
+   "id": "swords-09",
+   "number": 9,
+   "numeral": null,
+   "name": "Nine of Swords",
+   "arcana": "minor",
+   "suit": "swords",
+   "rank": "nine",
+   "element": "air",
+   "keywords": {
+    "upright": [
+     "anxiety",
+     "worry",
+     "sleeplessness"
+    ],
+    "reversed": [
+     "hope",
+     "reaching out",
+     "easing fear"
+    ]
+   },
+   "upright": "Worry magnified in the dark hours.",
+   "reversed": "Fear begins to lose its grip; speaking it aloud helps.",
+   "symbolism": "The Swords are traditionally linked with air and with thought, truth and conflict. In modern numerological readings, the number 9 is associated with culmination nearing completion.",
+   "question": "How might anxiety express itself through your thought right now?",
+   "perspectives": {
+    "mirror": "Where does anxiety already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through worry, even slightly?"
+   },
+   "history": "The four suits derive from Italian playing-card suits: batons, cups, swords and coins. Fully illustrated scenes on every numbered card were popularised by the 1909 Smith-Waite deck.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/swords-09.webp"
+  },
+  {
+   "id": "swords-10",
+   "number": 10,
+   "numeral": null,
+   "name": "Ten of Swords",
+   "arcana": "minor",
+   "suit": "swords",
+   "rank": "ten",
+   "element": "air",
+   "keywords": {
+    "upright": [
+     "ending",
+     "rock bottom",
+     "defeat"
+    ],
+    "reversed": [
+     "recovery",
+     "regeneration",
+     "resisting an ending"
+    ]
+   },
+   "upright": "A painful ending that leaves only one direction: up.",
+   "reversed": "Slow recovery, or refusing to let something end.",
+   "symbolism": "The Swords are traditionally linked with air and with thought, truth and conflict. In modern numerological readings, the number 10 is associated with completion and the end of a cycle.",
+   "question": "How might ending express itself through your thought right now?",
+   "perspectives": {
+    "mirror": "Where does ending already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through rock bottom, even slightly?"
+   },
+   "history": "The four suits derive from Italian playing-card suits: batons, cups, swords and coins. Fully illustrated scenes on every numbered card were popularised by the 1909 Smith-Waite deck.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/swords-10.webp"
+  },
+  {
+   "id": "swords-11",
+   "number": 11,
+   "numeral": null,
+   "name": "Page of Swords",
+   "arcana": "minor",
+   "suit": "swords",
+   "rank": "page",
+   "element": "air",
+   "keywords": {
+    "upright": [
+     "curiosity",
+     "new ideas",
+     "vigilance"
+    ],
+    "reversed": [
+     "gossip",
+     "scattered thinking",
+     "all talk"
+    ]
+   },
+   "upright": "A sharp, curious mind eager to learn and question.",
+   "reversed": "Words without depth; hasty judgement or gossip.",
+   "symbolism": "The Swords are traditionally linked with air and with thought, truth and conflict. As a court card, the Page is often read as a person, a role or an attitude expressing curiosity and the student's mind.",
+   "question": "How might curiosity express itself through your thought right now?",
+   "perspectives": {
+    "mirror": "Where does curiosity already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through new ideas, even slightly?"
+   },
+   "history": "The four suits derive from Italian playing-card suits: batons, cups, swords and coins. Fully illustrated scenes on every numbered card were popularised by the 1909 Smith-Waite deck.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/swords-11.webp"
+  },
+  {
+   "id": "swords-12",
+   "number": 12,
+   "numeral": null,
+   "name": "Knight of Swords",
+   "arcana": "minor",
+   "suit": "swords",
+   "rank": "knight",
+   "element": "air",
+   "keywords": {
+    "upright": [
+     "ambition",
+     "directness",
+     "fast thinking"
+    ],
+    "reversed": [
+     "recklessness",
+     "aggression",
+     "rash words"
+    ]
+   },
+   "upright": "Rushing forward with conviction and a sharp argument.",
+   "reversed": "Speed without care; words that wound.",
+   "symbolism": "The Swords are traditionally linked with air and with thought, truth and conflict. As a court card, the Knight is often read as a person, a role or an attitude expressing action and pursuit.",
+   "question": "How might ambition express itself through your thought right now?",
+   "perspectives": {
+    "mirror": "Where does ambition already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through directness, even slightly?"
+   },
+   "history": "The four suits derive from Italian playing-card suits: batons, cups, swords and coins. Fully illustrated scenes on every numbered card were popularised by the 1909 Smith-Waite deck.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/swords-12.webp"
+  },
+  {
+   "id": "swords-13",
+   "number": 13,
+   "numeral": null,
+   "name": "Queen of Swords",
+   "arcana": "minor",
+   "suit": "swords",
+   "rank": "queen",
+   "element": "air",
+   "keywords": {
+    "upright": [
+     "clear boundaries",
+     "independence",
+     "honest perception"
+    ],
+    "reversed": [
+     "coldness",
+     "bitterness",
+     "harshness"
+    ]
+   },
+   "upright": "Perceptive, honest and clear-eyed, shaped by experience.",
+   "reversed": "Clarity hardens into coldness or bitterness.",
+   "symbolism": "The Swords are traditionally linked with air and with thought, truth and conflict. As a court card, the Queen is often read as a person, a role or an attitude expressing inner mastery and nurture.",
+   "question": "How might clear boundaries express itself through your thought right now?",
+   "perspectives": {
+    "mirror": "Where does clear boundaries already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through independence, even slightly?"
+   },
+   "history": "The four suits derive from Italian playing-card suits: batons, cups, swords and coins. Fully illustrated scenes on every numbered card were popularised by the 1909 Smith-Waite deck.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/swords-13.webp"
+  },
+  {
+   "id": "swords-14",
+   "number": 14,
+   "numeral": null,
+   "name": "King of Swords",
+   "arcana": "minor",
+   "suit": "swords",
+   "rank": "king",
+   "element": "air",
+   "keywords": {
+    "upright": [
+     "intellectual authority",
+     "truth",
+     "fairness"
+    ],
+    "reversed": [
+     "manipulation",
+     "tyranny",
+     "misuse of power"
+    ]
+   },
+   "upright": "Judgement grounded in reason, ethics and clear communication.",
+   "reversed": "Intellect used to control rather than to clarify.",
+   "symbolism": "The Swords are traditionally linked with air and with thought, truth and conflict. As a court card, the King is often read as a person, a role or an attitude expressing outer mastery and leadership.",
+   "question": "How might intellectual authority express itself through your thought right now?",
+   "perspectives": {
+    "mirror": "Where does intellectual authority already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through truth, even slightly?"
+   },
+   "history": "The four suits derive from Italian playing-card suits: batons, cups, swords and coins. Fully illustrated scenes on every numbered card were popularised by the 1909 Smith-Waite deck.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/swords-14.webp"
+  },
+  {
+   "id": "pentacles-01",
+   "number": 1,
+   "numeral": null,
+   "name": "Ace of Pentacles",
+   "arcana": "minor",
+   "suit": "pentacles",
+   "rank": "ace",
+   "element": "earth",
+   "keywords": {
+    "upright": [
+     "opportunity",
+     "prosperity",
+     "new resources"
+    ],
+    "reversed": [
+     "missed opportunity",
+     "poor planning",
+     "scarcity"
+    ]
+   },
+   "upright": "A tangible opportunity: the seed of something solid.",
+   "reversed": "A practical opening missed, or not yet ready to grow.",
+   "symbolism": "The Pentacles are traditionally linked with earth and with work, the body and material resources. In modern numerological readings, the Ace is associated with new beginnings and pure potential.",
+   "question": "How might opportunity express itself through your work right now?",
+   "perspectives": {
+    "mirror": "Where does opportunity already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through prosperity, even slightly?"
+   },
+   "history": "The four suits derive from Italian playing-card suits: batons, cups, swords and coins. Fully illustrated scenes on every numbered card were popularised by the 1909 Smith-Waite deck.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/pentacles-01.webp"
+  },
+  {
+   "id": "pentacles-02",
+   "number": 2,
+   "numeral": null,
+   "name": "Two of Pentacles",
+   "arcana": "minor",
+   "suit": "pentacles",
+   "rank": "two",
+   "element": "earth",
+   "keywords": {
+    "upright": [
+     "balance",
+     "adaptability",
+     "priorities"
+    ],
+    "reversed": [
+     "overcommitment",
+     "disorganisation",
+     "imbalance"
+    ]
+   },
+   "upright": "Juggling demands with flexibility.",
+   "reversed": "Too many things in the air; something will drop.",
+   "symbolism": "The Pentacles are traditionally linked with earth and with work, the body and material resources. In modern numerological readings, the number 2 is associated with balance, partnership and choice.",
+   "question": "How might balance express itself through your work right now?",
+   "perspectives": {
+    "mirror": "Where does balance already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through adaptability, even slightly?"
+   },
+   "history": "The four suits derive from Italian playing-card suits: batons, cups, swords and coins. Fully illustrated scenes on every numbered card were popularised by the 1909 Smith-Waite deck.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/pentacles-02.webp"
+  },
+  {
+   "id": "pentacles-03",
+   "number": 3,
+   "numeral": null,
+   "name": "Three of Pentacles",
+   "arcana": "minor",
+   "suit": "pentacles",
+   "rank": "three",
+   "element": "earth",
+   "keywords": {
+    "upright": [
+     "teamwork",
+     "craft",
+     "collaboration"
+    ],
+    "reversed": [
+     "disharmony",
+     "poor quality",
+     "working alone"
+    ]
+   },
+   "upright": "Skilled people building something together.",
+   "reversed": "Misaligned teams, or work that lacks care.",
+   "symbolism": "The Pentacles are traditionally linked with earth and with work, the body and material resources. In modern numerological readings, the number 3 is associated with growth and collaboration.",
+   "question": "How might teamwork express itself through your work right now?",
+   "perspectives": {
+    "mirror": "Where does teamwork already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through craft, even slightly?"
+   },
+   "history": "The four suits derive from Italian playing-card suits: batons, cups, swords and coins. Fully illustrated scenes on every numbered card were popularised by the 1909 Smith-Waite deck.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/pentacles-03.webp"
+  },
+  {
+   "id": "pentacles-04",
+   "number": 4,
+   "numeral": null,
+   "name": "Four of Pentacles",
+   "arcana": "minor",
+   "suit": "pentacles",
+   "rank": "four",
+   "element": "earth",
+   "keywords": {
+    "upright": [
+     "security",
+     "control",
+     "conservation"
+    ],
+    "reversed": [
+     "greed",
+     "letting go",
+     "insecurity"
+    ]
+   },
+   "upright": "Holding tightly to what you have built.",
+   "reversed": "The grip loosening, wisely or anxiously.",
+   "symbolism": "The Pentacles are traditionally linked with earth and with work, the body and material resources. In modern numerological readings, the number 4 is associated with stability and consolidation.",
+   "question": "How might security express itself through your work right now?",
+   "perspectives": {
+    "mirror": "Where does security already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through control, even slightly?"
+   },
+   "history": "The four suits derive from Italian playing-card suits: batons, cups, swords and coins. Fully illustrated scenes on every numbered card were popularised by the 1909 Smith-Waite deck.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/pentacles-04.webp"
+  },
+  {
+   "id": "pentacles-05",
+   "number": 5,
+   "numeral": null,
+   "name": "Five of Pentacles",
+   "arcana": "minor",
+   "suit": "pentacles",
+   "rank": "five",
+   "element": "earth",
+   "keywords": {
+    "upright": [
+     "hardship",
+     "exclusion",
+     "insecurity"
+    ],
+    "reversed": [
+     "recovery",
+     "help accepted",
+     "improvement"
+    ]
+   },
+   "upright": "Feeling left out in the cold while help may be closer than it seems.",
+   "reversed": "Hardship easing; accepting support.",
+   "symbolism": "The Pentacles are traditionally linked with earth and with work, the body and material resources. In modern numerological readings, the number 5 is associated with conflict, loss or disruption.",
+   "question": "How might hardship express itself through your work right now?",
+   "perspectives": {
+    "mirror": "Where does hardship already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through exclusion, even slightly?"
+   },
+   "history": "The four suits derive from Italian playing-card suits: batons, cups, swords and coins. Fully illustrated scenes on every numbered card were popularised by the 1909 Smith-Waite deck.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/pentacles-05.webp"
+  },
+  {
+   "id": "pentacles-06",
+   "number": 6,
+   "numeral": null,
+   "name": "Six of Pentacles",
+   "arcana": "minor",
+   "suit": "pentacles",
+   "rank": "six",
+   "element": "earth",
+   "keywords": {
+    "upright": [
+     "generosity",
+     "giving and receiving",
+     "fairness"
+    ],
+    "reversed": [
+     "strings attached",
+     "imbalance",
+     "obligation"
+    ]
+   },
+   "upright": "Resources shared: the balance of giving and receiving.",
+   "reversed": "Generosity with conditions, or an unequal exchange.",
+   "symbolism": "The Pentacles are traditionally linked with earth and with work, the body and material resources. In modern numerological readings, the number 6 is associated with harmony, exchange and transition.",
+   "question": "How might generosity express itself through your work right now?",
+   "perspectives": {
+    "mirror": "Where does generosity already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through giving and receiving, even slightly?"
+   },
+   "history": "The four suits derive from Italian playing-card suits: batons, cups, swords and coins. Fully illustrated scenes on every numbered card were popularised by the 1909 Smith-Waite deck.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/pentacles-06.webp"
+  },
+  {
+   "id": "pentacles-07",
+   "number": 7,
+   "numeral": null,
+   "name": "Seven of Pentacles",
+   "arcana": "minor",
+   "suit": "pentacles",
+   "rank": "seven",
+   "element": "earth",
+   "keywords": {
+    "upright": [
+     "patience",
+     "investment",
+     "assessment"
+    ],
+    "reversed": [
+     "impatience",
+     "poor return",
+     "frustration"
+    ]
+   },
+   "upright": "Pausing to assess long-term growth.",
+   "reversed": "Effort that feels unrewarded; impatience with slow growth.",
+   "symbolism": "The Pentacles are traditionally linked with earth and with work, the body and material resources. In modern numerological readings, the number 7 is associated with reflection, assessment and testing.",
+   "question": "How might patience express itself through your work right now?",
+   "perspectives": {
+    "mirror": "Where does patience already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through investment, even slightly?"
+   },
+   "history": "The four suits derive from Italian playing-card suits: batons, cups, swords and coins. Fully illustrated scenes on every numbered card were popularised by the 1909 Smith-Waite deck.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/pentacles-07.webp"
+  },
+  {
+   "id": "pentacles-08",
+   "number": 8,
+   "numeral": null,
+   "name": "Eight of Pentacles",
+   "arcana": "minor",
+   "suit": "pentacles",
+   "rank": "eight",
+   "element": "earth",
+   "keywords": {
+    "upright": [
+     "diligence",
+     "skill",
+     "mastery"
+    ],
+    "reversed": [
+     "perfectionism",
+     "lack of focus",
+     "repetition"
+    ]
+   },
+   "upright": "Steady, devoted practice that builds mastery.",
+   "reversed": "Work without engagement, or perfectionism that stalls progress.",
+   "symbolism": "The Pentacles are traditionally linked with earth and with work, the body and material resources. In modern numerological readings, the number 8 is associated with movement, effort and mastery.",
+   "question": "How might diligence express itself through your work right now?",
+   "perspectives": {
+    "mirror": "Where does diligence already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through skill, even slightly?"
+   },
+   "history": "The four suits derive from Italian playing-card suits: batons, cups, swords and coins. Fully illustrated scenes on every numbered card were popularised by the 1909 Smith-Waite deck.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/pentacles-08.webp"
+  },
+  {
+   "id": "pentacles-09",
+   "number": 9,
+   "numeral": null,
+   "name": "Nine of Pentacles",
+   "arcana": "minor",
+   "suit": "pentacles",
+   "rank": "nine",
+   "element": "earth",
+   "keywords": {
+    "upright": [
+     "independence",
+     "self-sufficiency",
+     "refinement"
+    ],
+    "reversed": [
+     "overwork",
+     "dependence",
+     "superficiality"
+    ]
+   },
+   "upright": "Enjoying the fruits of discipline and independence.",
+   "reversed": "Comfort that isolates, or rests on appearances.",
+   "symbolism": "The Pentacles are traditionally linked with earth and with work, the body and material resources. In modern numerological readings, the number 9 is associated with culmination nearing completion.",
+   "question": "How might independence express itself through your work right now?",
+   "perspectives": {
+    "mirror": "Where does independence already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through self-sufficiency, even slightly?"
+   },
+   "history": "The four suits derive from Italian playing-card suits: batons, cups, swords and coins. Fully illustrated scenes on every numbered card were popularised by the 1909 Smith-Waite deck.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/pentacles-09.webp"
+  },
+  {
+   "id": "pentacles-10",
+   "number": 10,
+   "numeral": null,
+   "name": "Ten of Pentacles",
+   "arcana": "minor",
+   "suit": "pentacles",
+   "rank": "ten",
+   "element": "earth",
+   "keywords": {
+    "upright": [
+     "legacy",
+     "family",
+     "lasting wealth"
+    ],
+    "reversed": [
+     "family conflict",
+     "instability",
+     "short-term thinking"
+    ]
+   },
+   "upright": "Lasting security that spans generations.",
+   "reversed": "Tensions around inheritance, tradition or long-term stability.",
+   "symbolism": "The Pentacles are traditionally linked with earth and with work, the body and material resources. In modern numerological readings, the number 10 is associated with completion and the end of a cycle.",
+   "question": "How might legacy express itself through your work right now?",
+   "perspectives": {
+    "mirror": "Where does legacy already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through family, even slightly?"
+   },
+   "history": "The four suits derive from Italian playing-card suits: batons, cups, swords and coins. Fully illustrated scenes on every numbered card were popularised by the 1909 Smith-Waite deck.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/pentacles-10.webp"
+  },
+  {
+   "id": "pentacles-11",
+   "number": 11,
+   "numeral": null,
+   "name": "Page of Pentacles",
+   "arcana": "minor",
+   "suit": "pentacles",
+   "rank": "page",
+   "element": "earth",
+   "keywords": {
+    "upright": [
+     "study",
+     "ambition",
+     "new venture"
+    ],
+    "reversed": [
+     "procrastination",
+     "lack of progress",
+     "missed chance"
+    ]
+   },
+   "upright": "A diligent student with a practical dream.",
+   "reversed": "Plans that do not translate into steps.",
+   "symbolism": "The Pentacles are traditionally linked with earth and with work, the body and material resources. As a court card, the Page is often read as a person, a role or an attitude expressing curiosity and the student's mind.",
+   "question": "How might study express itself through your work right now?",
+   "perspectives": {
+    "mirror": "Where does study already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through ambition, even slightly?"
+   },
+   "history": "The four suits derive from Italian playing-card suits: batons, cups, swords and coins. Fully illustrated scenes on every numbered card were popularised by the 1909 Smith-Waite deck.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/pentacles-11.webp"
+  },
+  {
+   "id": "pentacles-12",
+   "number": 12,
+   "numeral": null,
+   "name": "Knight of Pentacles",
+   "arcana": "minor",
+   "suit": "pentacles",
+   "rank": "knight",
+   "element": "earth",
+   "keywords": {
+    "upright": [
+     "reliability",
+     "routine",
+     "steady progress"
+    ],
+    "reversed": [
+     "stagnation",
+     "boredom",
+     "perfectionism"
+    ]
+   },
+   "upright": "Slow, methodical and dependable progress.",
+   "reversed": "Routine that has turned into a rut.",
+   "symbolism": "The Pentacles are traditionally linked with earth and with work, the body and material resources. As a court card, the Knight is often read as a person, a role or an attitude expressing action and pursuit.",
+   "question": "How might reliability express itself through your work right now?",
+   "perspectives": {
+    "mirror": "Where does reliability already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through routine, even slightly?"
+   },
+   "history": "The four suits derive from Italian playing-card suits: batons, cups, swords and coins. Fully illustrated scenes on every numbered card were popularised by the 1909 Smith-Waite deck.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/pentacles-12.webp"
+  },
+  {
+   "id": "pentacles-13",
+   "number": 13,
+   "numeral": null,
+   "name": "Queen of Pentacles",
+   "arcana": "minor",
+   "suit": "pentacles",
+   "rank": "queen",
+   "element": "earth",
+   "keywords": {
+    "upright": [
+     "nurturing",
+     "practicality",
+     "abundance"
+    ],
+    "reversed": [
+     "self-neglect",
+     "work-home imbalance",
+     "smothering"
+    ]
+   },
+   "upright": "Practical care that makes life comfortable for yourself and others.",
+   "reversed": "Caring for everything except yourself.",
+   "symbolism": "The Pentacles are traditionally linked with earth and with work, the body and material resources. As a court card, the Queen is often read as a person, a role or an attitude expressing inner mastery and nurture.",
+   "question": "How might nurturing express itself through your work right now?",
+   "perspectives": {
+    "mirror": "Where does nurturing already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through practicality, even slightly?"
+   },
+   "history": "The four suits derive from Italian playing-card suits: batons, cups, swords and coins. Fully illustrated scenes on every numbered card were popularised by the 1909 Smith-Waite deck.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/pentacles-13.webp"
+  },
+  {
+   "id": "pentacles-14",
+   "number": 14,
+   "numeral": null,
+   "name": "King of Pentacles",
+   "arcana": "minor",
+   "suit": "pentacles",
+   "rank": "king",
+   "element": "earth",
+   "keywords": {
+    "upright": [
+     "security",
+     "abundance",
+     "discipline"
+    ],
+    "reversed": [
+     "materialism",
+     "stubbornness",
+     "rigid control"
+    ]
+   },
+   "upright": "Stable, generous mastery of the material world.",
+   "reversed": "Security that becomes stubbornness or status-chasing.",
+   "symbolism": "The Pentacles are traditionally linked with earth and with work, the body and material resources. As a court card, the King is often read as a person, a role or an attitude expressing outer mastery and leadership.",
+   "question": "How might security express itself through your work right now?",
+   "perspectives": {
+    "mirror": "Where does security already show up in how you are thinking or feeling right now?",
+    "window": "What might change if you approached this situation through abundance, even slightly?"
+   },
+   "history": "The four suits derive from Italian playing-card suits: batons, cups, swords and coins. Fully illustrated scenes on every numbered card were popularised by the 1909 Smith-Waite deck.",
+   "interpretationSource": "Modern interpretation in the Rider-Waite-Smith tradition (1909 onward); not an ancient or fixed meaning.",
+   "asset": "assets/cards/pentacles-14.webp"
+  }
+ ]
+}

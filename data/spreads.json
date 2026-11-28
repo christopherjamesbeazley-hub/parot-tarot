@@ -1,0 +1,164 @@
+{
+  "format": "tarot-experience-spreads@1",
+  "spreads": [
+    {
+      "id": "single",
+      "name": "The Single Card",
+      "purpose": "Daily reflection",
+      "description": "One card to sit with today.",
+      "positions": [
+        {
+          "key": "focus",
+          "name": "Today's card",
+          "prompt": "A theme worth noticing today.",
+          "x": 0,
+          "y": 0
+        }
+      ],
+      "priceEur": 4
+    },
+    {
+      "id": "past-present-future",
+      "name": "Past, Present, Future",
+      "purpose": "Explore patterns and possibilities",
+      "description": "Three cards tracing how a situation has moved and where it might lean.",
+      "note": "The third card shows a symbolic possibility, not a prediction. Choices and circumstances can change it.",
+      "positions": [
+        {
+          "key": "past",
+          "name": "Past influences",
+          "prompt": "What has shaped the situation so far.",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "key": "present",
+          "name": "Present circumstances",
+          "prompt": "What is active now.",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "key": "future",
+          "name": "Potential direction",
+          "prompt": "A possible direction if things continue as they are.",
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "priceEur": 10
+    },
+    {
+      "id": "crossroads",
+      "name": "The Crossroads",
+      "purpose": "Explore a personal decision",
+      "description": "Three cards for a choice you are weighing.",
+      "askQuestion": true,
+      "positions": [
+        {
+          "key": "situation",
+          "name": "The current situation",
+          "prompt": "Where you stand right now.",
+          "x": 0,
+          "y": 0
+        },
+        {
+          "key": "overlooked",
+          "name": "An overlooked influence",
+          "prompt": "Something in play that may not have your full attention.",
+          "x": 1,
+          "y": 0
+        },
+        {
+          "key": "path",
+          "name": "A possible path forward",
+          "prompt": "One direction worth considering, not the only one.",
+          "x": 2,
+          "y": 0
+        }
+      ],
+      "priceEur": 10
+    },
+    {
+      "id": "celtic-cross",
+      "name": "Celtic Cross",
+      "purpose": "An advanced ten-card reading",
+      "description": "The classic ten-position layout: a cross of six cards and a staff of four.",
+      "note": "Position meanings follow the widely used layout described by A. E. Waite (1910). Many readers use variations.",
+      "positions": [
+        {
+          "key": "present",
+          "name": "1 · The heart of the matter",
+          "prompt": "The central situation.",
+          "x": 1.25,
+          "y": 1
+        },
+        {
+          "key": "challenge",
+          "name": "2 · What crosses it",
+          "prompt": "The challenge or tension laid across the situation.",
+          "x": 1.25,
+          "y": 1,
+          "rotate": 90
+        },
+        {
+          "key": "foundation",
+          "name": "3 · Foundation",
+          "prompt": "What lies beneath; roots of the situation.",
+          "x": 1.25,
+          "y": 2
+        },
+        {
+          "key": "past",
+          "name": "4 · Recent past",
+          "prompt": "What is moving away.",
+          "x": 0,
+          "y": 1
+        },
+        {
+          "key": "crown",
+          "name": "5 · What crowns it",
+          "prompt": "Conscious aims, or the best that could arise.",
+          "x": 1.25,
+          "y": 0
+        },
+        {
+          "key": "near-future",
+          "name": "6 · Near future",
+          "prompt": "What may be approaching.",
+          "x": 2.5,
+          "y": 1
+        },
+        {
+          "key": "self",
+          "name": "7 · Yourself",
+          "prompt": "Your attitude or position.",
+          "x": 3.75,
+          "y": 3
+        },
+        {
+          "key": "environment",
+          "name": "8 · Environment",
+          "prompt": "Other people and surrounding influences.",
+          "x": 3.75,
+          "y": 2
+        },
+        {
+          "key": "hopes-fears",
+          "name": "9 · Hopes and fears",
+          "prompt": "What you hope for, or fear, often both at once.",
+          "x": 3.75,
+          "y": 1
+        },
+        {
+          "key": "outcome",
+          "name": "10 · Possible outcome",
+          "prompt": "Where things may lead if nothing changes. A possibility, not a verdict.",
+          "x": 3.75,
+          "y": 0
+        }
+      ],
+      "priceEur": 25
+    }
+  ]
+}

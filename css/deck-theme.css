@@ -1,0 +1,6 @@
+/* Deck theme. Deck Studio replaces this file when you export a custom deck. */
+:root {
+  --card-ratio: 0.5833;
+  --deck-accent: #c9a45c;
+  --deck-back-tint: #171a3a;
+}
