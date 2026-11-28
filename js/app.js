@@ -117,24 +117,43 @@ function paymentMessage(message) {
 async function orderApi(action, fields = {}) {
   const res = await fetch('/.netlify/functions/order', {method:'POST', headers:{'Content-Type':'application/json'},
     body:JSON.stringify({action, order:orderId, session:params.get('session_id'), ...fields})});
-  const data = await res.json();
+  const data = await res.json().catch(() => ({}));
   if (!res.ok) throw Error(data.error || 'Request failed. Please retry.');
   return data;
 }
 let openingCheckout = false;
-async function checkout(spread, question, reversals) {
+async function checkout(spread, question, reversals, button) {
   if (openingCheckout) return;
   openingCheckout = true;
-  try { const {url} = await orderApi('start',{spread,question,reversals}); location.assign(url); }
-  catch (e) { openingCheckout = false; paymentMessage(e.message); }
+  const label = button.textContent;
+  const message = $('#payment-message');
+  button.after(message);
+  message.hidden = true;
+  button.disabled = true;
+  button.textContent = 'Opening checkout…';
+  function reset() {
+    openingCheckout = false;
+    button.disabled = false;
+    button.textContent = label;
+    window.removeEventListener('pageshow', reset);
+  }
+  window.addEventListener('pageshow', reset);
+  try {
+    const {url} = await orderApi('start', {spread, question, reversals});
+    if (!url) throw Error('Checkout is temporarily unavailable.');
+    location.assign(url);
+  } catch (err) {
+    reset();
+    paymentMessage(err.message || 'Unable to open checkout. Please retry.');
+  }
 }
 function bindEvents() {
   $('#begin').addEventListener('click', () => show('setup'));
-  document.querySelector('[data-quick="single"]').addEventListener('click', () => checkout('single', '', true));
+  document.querySelector('[data-quick="single"]').addEventListener('click', (e) => checkout('single', '', true, e.currentTarget));
   $('#setup-form').addEventListener('submit', (e) => {
     e.preventDefault();
     const fd = new FormData(e.target);
-    checkout(fd.get('mode'), $('#question').value.trim(), $('#reversals').checked);
+    checkout(fd.get('mode'), $('#question').value.trim(), $('#reversals').checked, e.submitter || e.target.querySelector('[type=submit]'));
   });
   $('#new-reading').addEventListener('click', () => show('setup'));
   $('#save-reading').addEventListener('click', saveReading);

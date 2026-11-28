@@ -11,3 +11,5 @@ Verified all four local demo journeys over HTTP from unpaid order to simulated c
 The demo holds orders in memory until restart. Hosted adapters and the SQL migration await staging verification. A graphical Chromium test could not start because this workspace lacks the browser executable. No live charge, hosted deployment or model call was made.
 
 Switched new hosted purchases to the Payzip gateway. Tarot confirms the order reference, exact spread product, quantity, currency, amount and paid session. Existing direct-checkout orders remain redeemable. The production callback uses https://parot-tarot-project.netlify.app/. Hosted verification is pending.
+
+Checkout failure investigation: display progress and errors beside the clicked control, restore the button after browser Back, and log missing environment variable names in the order function. The production failure response was unavailable from the test workspace.
