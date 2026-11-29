@@ -5,7 +5,7 @@ import { faceSVG, backSVG, svgToDataUri, DEFAULT_ASPECT } from './card-art.js';
 import { assignFiles, matchNameFor } from './matcher.js';
 import { MAX_FILE_BYTES, RATIO_PRESETS, decode, analyze, orientedAspect, median, render, deriveTheme } from './image-tools.js';
 import { saveDeck, loadDeck, clearDeck } from './deck-store.js';
-import { buildManifest, buildThemeCss, buildInstallNotes, exportDeckPackage, exportFullSite, download } from './exporter.js';
+import { exportDeckPackage, exportFullSite, download } from './exporter.js';
 import { createCard } from './card-element.js';
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -32,7 +32,6 @@ const state = {
   theme: { ...DEFAULT_THEME },
   themeTouched: false,
   name: 'My Tarot Deck',
-  codeTab: 'json',
 };
 
 // ---------- small utilities ----------
@@ -355,13 +354,6 @@ function currentDeck() {
   };
 }
 
-const renderCode = debounce(() => {
-  const deck = currentDeck();
-  const manifest = buildManifest(deck);
-  const text = { json: JSON.stringify(manifest, null, 2), css: buildThemeCss(deck), readme: buildInstallNotes(deck, manifest) }[state.codeTab];
-  $('#code-output').textContent = text;
-}, 120);
-
 function refresh() {
   if (!state.catalogue) return;
   for (const c of state.catalogue.cards) updateTile(c.id);
@@ -369,7 +361,6 @@ function refresh() {
   renderTray();
   renderSummary();
   renderPreview();
-  renderCode();
   const any = faceSources().some((s) => s.output) || sourceFor('back')?.output;
   for (const id of ['#use-deck', '#export-deck', '#export-site']) $(id).disabled = !any;
 }
@@ -563,23 +554,12 @@ function bindControls() {
     refresh();
     rerenderMatte();
   });
-  $('#deck-name').addEventListener('input', () => { state.name = $('#deck-name').value; renderCode(); });
+  $('#deck-name').addEventListener('input', () => { state.name = $('#deck-name').value; });
 
   $('#back-preview').addEventListener('click', () => openSlot('back'));
   $('#load-demo').addEventListener('click', loadDemoDeck);
   armConfirm($('#reset-all'), 'Click again to reset all', resetAll);
   $('#preview-card').addEventListener('click', () => { previewFlipped = !previewFlipped; $('#preview-card .card').classList.toggle('is-flipped', previewFlipped); });
-
-  $('#code-tabs').addEventListener('click', (e) => {
-    const b = e.target.closest('[data-file]');
-    if (!b) return;
-    state.codeTab = b.dataset.file;
-    document.querySelectorAll('#code-tabs [data-file]').forEach((x) => { const on = x === b; x.setAttribute('aria-selected', String(on)); x.setAttribute('aria-pressed', String(on)); });
-    renderCode();
-  });
-  $('#copy-code').addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText($('#code-output').textContent); toast('Copied.'); } catch { toast('Copy failed. Select the text and copy it manually.'); }
-  });
 
   $('#use-deck').addEventListener('click', () => enqueue(async () => {
     const deck = currentDeck();

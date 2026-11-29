@@ -75,6 +75,7 @@ async function confirmPayment() {
   const title = $('#confirmation-title');
   const detail = $('#confirmation-detail');
   const action = $('#confirmation-action');
+  $('#download-confirmation').hidden = true;
   title.textContent = 'Checking your payment…';
   detail.textContent = '';
   action.hidden = true;
@@ -87,6 +88,11 @@ async function confirmPayment() {
     $('#confirmation-reference').textContent = 'Order reference: ' + orderId;
     action.textContent = saved.picks.length === spread.positions.length ? 'View your reading' :
       saved.picks.length ? 'Resume your draw' : 'Start your draw';
+    const receipt = $('#download-confirmation');
+    receipt.hidden = false;
+    receipt.onclick = () => downloadText(new Blob([['Parot Tarot · Payment confirmation', spread.name,
+      'Paid: ' + euros.format(saved.amountCents / 100), 'Order reference: ' + orderId,
+      'Includes one draw and one AI-generated reading. Reopen the order in the browser used at checkout.'].join('\n')],{type:'text/plain;charset=utf-8'}), 'parot-tarot-confirmation.txt');
     action.onclick = () => startReading(saved);
   } catch (error) {
     title.textContent = 'Payment confirmation';
@@ -572,6 +578,13 @@ function saveReading() {
   }
 }
 
+function downloadText(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const link = Object.assign(document.createElement('a'), {href:url, download:filename});
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+
 function openJournal() {
   renderJournal();
   const dlg = $('#journal-dialog');
@@ -579,10 +592,7 @@ function openJournal() {
     dlg.dataset.bound = '1';
     $('#journal-search').addEventListener('input', debounce(renderJournal, 120));
     $('#journal-export').addEventListener('click', () => {
-      const url = URL.createObjectURL(journal.exportJournal());
-      const a = Object.assign(document.createElement('a'), { href: url, download: `tarot-journal-${new Date().toISOString().slice(0, 10)}.txt` });
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 30_000);
+      downloadText(journal.exportJournal(), `tarot-journal-${new Date().toISOString().slice(0, 10)}.txt`);
     });
     armConfirm($('#journal-clear'), 'Click again to delete all', () => { journal.clearJournal(); renderJournal(); toast('Journal cleared.'); });
   }
@@ -608,11 +618,21 @@ function renderJournal() {
     li.innerHTML = `<header><strong>${esc(e.spreadName)}</strong><span class="small muted">${new Date(e.date).toLocaleString()}</span></header>
       ${e.question ? `<p class="question-echo" style="margin:6px 0 0">“${esc(e.question)}”</p>` : ''}
       <p class="cards-line">${e.cards.map((c) => `${esc(c.position.replace(/^\d+\s·\s/, ''))}: ${esc(c.name)}${c.reversed ? ' (reversed)' : ''}`).join(' · ')}</p>
+      ${e.analysis ? '<details class="full-reading"><summary class="btn">View full AI reading</summary><div class="journal-text"></div></details>' : '<p class="small muted">Saved cards only. To add the interpretation, reopen the original order and save the completed reading.</p>'}
       <label class="small muted" for="note-${e.id}">Notes${e.reflectedAt ? ` · last reflected ${new Date(e.reflectedAt).toLocaleDateString()}` : ''}</label>
       <textarea class="input" id="note-${e.id}" rows="2">${esc(e.note)}</textarea>
       <div class="reading__actions" style="margin-top:8px"><button class="btn btn--small btn--danger" type="button">Delete</button></div>`;
     li.querySelector('textarea').addEventListener('change', (ev) => journal.updateNote(e.id, ev.target.value));
-    li.querySelector('button').addEventListener('click', () => { journal.deleteEntry(e.id); renderJournal(); });
+    const output = li.querySelector('.journal-text');
+    if (output) output.textContent = journal.readingText({...e, note:''});
+    const actions = li.querySelector('.reading__actions');
+    const save = Object.assign(document.createElement('button'), {type:'button', className:'btn btn--small', textContent:e.analysis ? 'Download reading (.txt)' : 'Download cards (.txt)'});
+    save.addEventListener('click', () => {
+      const text = journal.readingText({...e, note:li.querySelector('textarea').value});
+      downloadText(new Blob([text], {type:'text/plain;charset=utf-8'}), `tarot-${e.spreadId}-${e.date.slice(0,10)}.txt`);
+    });
+    actions.prepend(save);
+    li.querySelector('.btn--danger').addEventListener('click', () => { journal.deleteEntry(e.id); renderJournal(); });
     return li;
   }));
 }

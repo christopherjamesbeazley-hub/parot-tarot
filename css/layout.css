@@ -116,3 +116,5 @@ dialog::backdrop { background: var(--backdrop); backdrop-filter: blur(3px); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
 }
+
+.journal-text { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.65; padding-block: 1rem; }

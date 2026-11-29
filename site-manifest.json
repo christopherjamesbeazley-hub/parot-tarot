@@ -91,6 +91,7 @@
     "data/spreads.json",
     "database/orders.sql",
     "index.html",
+    "information.html",
     "js/animations.js",
     "js/app.js",
     "js/card-art.js",

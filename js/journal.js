@@ -39,8 +39,7 @@ export function recurringCards(entries, limit = 5) {
   return [...counts.entries()].filter(([, n]) => n > 1).sort((a, b) => b[1] - a[1]).slice(0, limit);
 }
 
-export function exportJournal() {
-  const readings = listEntries().map(entry => {
+export function readingText(entry) {
     const lines = [entry.spreadName, new Date(entry.date).toLocaleString(), entry.question || ''];
     for (const [i, card] of entry.cards.entries()) {
       lines.push('', card.position + ': ' + card.name + (card.reversed ? ' (reversed)' : ' (upright)'));
@@ -53,6 +52,9 @@ export function exportJournal() {
     else lines.push('', 'This journal entry contains the draw only.');
     if (entry.note) lines.push('', 'Personal notes', entry.note);
     return lines.join('\n');
-  });
+}
+
+export function exportJournal() {
+  const readings = listEntries().map(readingText);
   return new Blob(['Tarot reading journal\n\n' + readings.join('\n\n────────────\n\n')], {type:'text/plain;charset=utf-8'});
 }
