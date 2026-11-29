@@ -215,9 +215,10 @@ async function startReading(saved) {
   $('#view-ai-reading').hidden = true;
   $('#ai-output').innerHTML = '';
   $('#ai-button').hidden = true;
-  $('#save-reading').disabled = false;
+  state.analysis = null;
+  $('#save-reading').disabled = true;
   renderBoard();
-  updateStatus('Shuffling…');
+  $('#table-status').textContent = '';
 
   for (const pick of saved.picks) {
     state.prepared[pick.slot].used = true;
@@ -404,6 +405,7 @@ async function onFanClick(e) {
 function completeReading(savedAnalysis) {
     $('#view-ai-reading').hidden = false;
     state.finished = true;
+    updateStatus();
     $('#fan').hidden = true;
     $('#fan-hint').hidden = true;
     $('#deck-zone').hidden = true;
@@ -540,6 +542,8 @@ async function requestAi() {
 }
 
 function renderAi(a) {
+  state.analysis = a;
+  $('#save-reading').disabled = false;
   const out = $('#ai-output');
     out.innerHTML = `<span class="ai-label">AI-generated reflection</span>
       <h4>The central theme</h4><p>${esc(a.centralTheme)}</p>
@@ -555,6 +559,7 @@ function renderAi(a) {
 function saveReading() {
   try {
     journal.saveEntry({
+      orderId, analysis: state.analysis,
       spreadId: state.spread.id,
       spreadName: state.spread.name,
       question: state.question,
@@ -575,7 +580,7 @@ function openJournal() {
     $('#journal-search').addEventListener('input', debounce(renderJournal, 120));
     $('#journal-export').addEventListener('click', () => {
       const url = URL.createObjectURL(journal.exportJournal());
-      const a = Object.assign(document.createElement('a'), { href: url, download: `tarot-journal-${new Date().toISOString().slice(0, 10)}.json` });
+      const a = Object.assign(document.createElement('a'), { href: url, download: `tarot-journal-${new Date().toISOString().slice(0, 10)}.txt` });
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 30_000);
     });

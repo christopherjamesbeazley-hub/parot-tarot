@@ -11,13 +11,15 @@ function write(entries) {
 
 export const listEntries = () => read().sort((a, b) => b.date.localeCompare(a.date));
 
-export function saveEntry({ spreadId, spreadName, question, cards }) {
+export function saveEntry({ orderId, analysis, spreadId, spreadName, question, cards }) {
+  const entries = read();
+  const previous = orderId && entries.find(entry => entry.orderId === orderId);
+  if (previous) return previous;
   const entry = {
     id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
     date: new Date().toISOString(),
-    spreadId, spreadName, question: question || '', cards, note: '',
+    orderId, analysis, spreadId, spreadName, question: question || '', cards, note: '',
   };
-  const entries = read();
   entries.push(entry);
   if (!write(entries)) throw new Error('This browser would not save the reading (storage may be full or disabled).');
   return entry;
@@ -38,5 +40,19 @@ export function recurringCards(entries, limit = 5) {
 }
 
 export function exportJournal() {
-  return new Blob([JSON.stringify({ format: 'tarot-experience-journal@1', exportedAt: new Date().toISOString(), entries: read() }, null, 2)], { type: 'application/json' });
+  const readings = listEntries().map(entry => {
+    const lines = [entry.spreadName, new Date(entry.date).toLocaleString(), entry.question || ''];
+    for (const [i, card] of entry.cards.entries()) {
+      lines.push('', card.position + ': ' + card.name + (card.reversed ? ' (reversed)' : ' (upright)'));
+      if (entry.analysis?.cards?.[i]?.text) lines.push(entry.analysis.cards[i].text);
+    }
+    const a = entry.analysis;
+    if (a) lines.push('', 'Central theme', a.centralTheme, '', 'Connections', a.connections,
+      '', 'Alternative interpretations', ...a.alternatives, '', 'Reflection', a.reflection,
+      '', 'A practical perspective', a.practical);
+    else lines.push('', 'This journal entry contains the draw only.');
+    if (entry.note) lines.push('', 'Personal notes', entry.note);
+    return lines.join('\n');
+  });
+  return new Blob(['Tarot reading journal\n\n' + readings.join('\n\n────────────\n\n')], {type:'text/plain;charset=utf-8'});
 }
