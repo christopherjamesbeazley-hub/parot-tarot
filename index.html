@@ -86,6 +86,7 @@
         <h2 id="table-title" tabindex="-1"></h2>
         <p class="table__status" id="table-status" aria-live="polite"></p>
       </div>
+      <a id="view-ai-reading" class="btn" href="#ai-panel" hidden>View my reading</a>
       <p class="question-echo" id="question-echo" hidden></p>
       <div class="board" id="board" aria-label="Spread"></div>
       <div class="deck-zone" id="deck-zone">
@@ -97,14 +98,15 @@
       <!-- E. Interpretation -->
       <section class="reading" id="reading" hidden aria-labelledby="reading-title">
         <h2 id="reading-title" class="visually-hidden">Your reading</h2>
-        <div class="timeline" id="timeline" role="tablist" aria-label="Cards in this reading"></div>
-        <article class="panel" id="chapter" role="tabpanel" aria-live="polite"></article>
-        <article class="panel" id="combined"></article>
-        <article class="panel" id="ai-panel">
+        <article class="panel" id="ai-panel" tabindex="-1">
           <h3>Your reading</h3>
           <button class="btn" type="button" id="ai-button" hidden>Retry reading</button>
           <div class="ai-output" id="ai-output" aria-live="polite"></div>
         </article>
+        <div class="timeline" id="timeline" role="tablist" aria-label="Cards in this reading"></div>
+        <article class="panel" id="chapter" role="tabpanel" aria-live="polite"></article>
+        <article class="panel" id="combined"></article>
+
         <div class="reading__actions">
           <button class="btn btn--primary" type="button" id="save-reading">Save to journal</button>
           <button class="btn" type="button" id="new-reading">New reading</button>

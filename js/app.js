@@ -212,6 +212,7 @@ async function startReading(saved) {
   $('#fan').hidden = true;
   $('#fan-hint').hidden = true;
   $('#deck-zone').hidden = false;
+  $('#view-ai-reading').hidden = true;
   $('#ai-output').innerHTML = '';
   $('#ai-button').hidden = true;
   $('#save-reading').disabled = false;
@@ -226,7 +227,7 @@ async function startReading(saved) {
     placeInSlot(d,index);
   }
   if (saved.picks.length === spread.positions.length) {
-    completeReading();
+    completeReading(saved.analysis);
     return;
   }
   const stack = $('#stack');
@@ -400,7 +401,8 @@ async function onFanClick(e) {
   state.busy = false;
 }
 
-function completeReading() {
+function completeReading(savedAnalysis) {
+    $('#view-ai-reading').hidden = false;
     state.finished = true;
     $('#fan').hidden = true;
     $('#fan-hint').hidden = true;
@@ -408,7 +410,8 @@ function completeReading() {
     renderReading();
     $('#reading').hidden = false;
     $('#reading').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-    requestAi();
+    if (savedAnalysis) renderAi(savedAnalysis);
+    else requestAi();
 }
 
 let liveRegion;
@@ -527,7 +530,17 @@ async function requestAi() {
   out.innerHTML = '<p class="muted">Composing a reflection…</p>';
   try {
     const data = await orderApi('read');
-    const a = data.analysis;
+    renderAi(data.analysis);
+  } catch (err) {
+    console.warn('AI reflection unavailable:', err.message);
+    out.textContent = err.message + ' Your cards are saved. Use the button to retry.';
+    btn.disabled = false;
+    btn.hidden = false;
+  }
+}
+
+function renderAi(a) {
+  const out = $('#ai-output');
     out.innerHTML = `<span class="ai-label">AI-generated reflection</span>
       <h4>The central theme</h4><p>${esc(a.centralTheme)}</p>
       <h4>Individual cards</h4>${a.cards.map((c) => `<p><strong>${esc(c.position)}: ${esc(c.card)}.</strong> ${esc(c.text)}</p>`).join('')}
@@ -536,12 +549,6 @@ async function requestAi() {
       <h4>The reflection</h4><p class="reflect">${esc(a.reflection)}</p>
       <h4>A practical perspective</h4><p>${esc(a.practical)}</p>
       <p class="small muted">Written by an AI model from the cards above. It is a prompt for your own thinking, not a prediction or professional advice.</p>`;
-  } catch (err) {
-    console.warn('AI reflection unavailable:', err.message);
-    out.textContent = err.message + ' Your cards are saved. Use the button to retry.';
-    btn.disabled = false;
-    btn.hidden = false;
-  }
 }
 
 // ---------- journal ----------
