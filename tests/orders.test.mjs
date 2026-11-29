@@ -46,3 +46,23 @@ for (const [spread, count, price] of [['single',1,400],['crossroads',3,1000],['p
     assert.equal(calls,2);
   });
 }
+
+test('Payzip verifies the existing session if the local Stripe key fails', async () => {
+  const {services} = await import('../server/services.js');
+  const originalFetch = globalThis.fetch;
+  const id = 'cs_live_existing';
+  let returnedId = id;
+  globalThis.fetch = async (url, options) => {
+    if (new URL(url).hostname === 'api.stripe.com') return new Response(null,{status:403});
+    assert.equal(new URL(url).hostname,'payzip.netlify.app');
+    assert.equal(new URL(url).searchParams.get('session_id'),id);
+    assert.equal(options.headers,undefined);
+    return Response.json({tarotSession:{id:returnedId}});
+  };
+  try {
+    const service = services({STRIPE_READ_KEY:'test'});
+    assert.deepEqual(await service.session(id),{id});
+    returnedId = 'different';
+    await assert.rejects(service.session(id),/verification unavailable/);
+  } finally {globalThis.fetch = originalFetch;}
+});

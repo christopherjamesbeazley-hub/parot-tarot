@@ -1,7 +1,10 @@
 const interpret = require('./interpret');
 async function remote(url, options) {
   const response = await fetch(url, { ...options, signal: AbortSignal.timeout(10000) });
-  if (!response.ok) throw Error('Provider unavailable');
+  if (!response.ok) {
+    console.warn('Order dependency failed', new URL(url).hostname, options.method || 'GET', response.status);
+    throw Error('Provider unavailable');
+  }
   return response.json();
 }
 function services(env) {
@@ -19,9 +22,20 @@ function services(env) {
       url.search = new URLSearchParams({product:'parot-' + row.spread, provider:'stripe', ref:row.id});
       return {url:url.href};
     },
-    session: id => remote('https://api.stripe.com/v1/checkout/sessions/' + encodeURIComponent(id), {
-      headers:{Authorization:'Bearer ' + (env.STRIPE_READ_KEY || env.STRIPE_SECRET_KEY)}
-    }),
+    async session(id) {
+      const key = env.STRIPE_READ_KEY || env.STRIPE_SECRET_KEY;
+      if (key) {
+        try {
+          return await remote('https://api.stripe.com/v1/checkout/sessions/' + encodeURIComponent(id),
+            {headers:{Authorization:'Bearer ' + key}});
+        } catch { /* Payzip can independently verify the session it created. */ }
+      }
+      const url = new URL('/api/status', env.PAYZIP_ORIGIN || 'https://payzip.netlify.app');
+      url.searchParams.set('session_id', id);
+      const summary = await remote(url.href, {redirect:'error'});
+      if (summary.tarotSession?.id !== id) throw Error('Payment verification unavailable');
+      return summary.tarotSession;
+    },
     async read(payload) {
       const res = await interpret.handler({ httpMethod: 'POST', body: JSON.stringify(payload), headers: { 'x-nf-client-connection-ip': payload.order } });
       if (res.statusCode !== 200) throw Error('Reading unavailable');
