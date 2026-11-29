@@ -21,7 +21,7 @@ function toast(msg, ms = 3200) {
   document.body.append(el);
   setTimeout(() => el.remove(), ms);
 }
-const views = ['entrance', 'setup', 'table'];
+const views = ['entrance', 'setup', 'confirmation', 'table'];
 function show(view) {
   for (const v of views) $(`#view-${v}`).hidden = v !== view;
   const heading = $(`#view-${view} h2[tabindex], #view-${view} h1`);
@@ -66,12 +66,35 @@ async function init() {
   renderHero();
   renderModes();
   bindEvents();
-  if (orderId) {
-    try {
-      const saved = await orderApi('status');
-      await startReading(saved);
-    } catch (e) { paymentMessage(e.message); }
+  if (orderId) await confirmPayment();
+
+}
+
+const euros = new Intl.NumberFormat('en-IE', {style:'currency', currency:'EUR'});
+async function confirmPayment() {
+  const title = $('#confirmation-title');
+  const detail = $('#confirmation-detail');
+  const action = $('#confirmation-action');
+  title.textContent = 'Checking your payment…';
+  detail.textContent = '';
+  action.hidden = true;
+  show('confirmation');
+  try {
+    const saved = await orderApi('status');
+    const spread = state.spreads.find(s => s.id === saved.spread);
+    title.textContent = 'Payment confirmed';
+    detail.textContent = spread.name + ' · Paid ' + euros.format(saved.amountCents / 100);
+    $('#confirmation-reference').textContent = 'Order reference: ' + orderId;
+    action.textContent = saved.picks.length === spread.positions.length ? 'View your reading' :
+      saved.picks.length ? 'Resume your draw' : 'Start your draw';
+    action.onclick = () => startReading(saved);
+  } catch (error) {
+    title.textContent = 'Payment confirmation';
+    detail.textContent = error.message;
+    action.textContent = 'Check payment again';
+    action.onclick = confirmPayment;
   }
+  action.hidden = false;
 }
 
 function renderHero() {
@@ -102,6 +125,8 @@ function renderModes() {
 function updateQuestionLabel() {
   const id = new FormData($('#setup-form')).get('mode');
   const s = state.spreads.find((x) => x.id === id);
+  $('#order-summary').textContent = s.name + ' · ' + s.positions.length + (s.positions.length === 1 ? ' card' : ' cards') +
+    ' · One draw with an AI reading. Total ' + euros.format(s.priceEur) + '.';
   $('#question-label').innerHTML = s?.askQuestion
     ? 'The decision you are weighing <span class="muted">(optional)</span>'
     : 'Your question or theme <span class="muted">(optional)</span>';
@@ -149,7 +174,11 @@ async function checkout(spread, question, reversals, button) {
 }
 function bindEvents() {
   $('#begin').addEventListener('click', () => show('setup'));
-  document.querySelector('[data-quick="single"]').addEventListener('click', (e) => checkout('single', '', true, e.currentTarget));
+  document.querySelector('[data-quick="single"]').addEventListener('click', () => {
+    $('#mode-single').checked = true;
+    updateQuestionLabel();
+    show('setup');
+  });
   $('#setup-form').addEventListener('submit', (e) => {
     e.preventDefault();
     const fd = new FormData(e.target);

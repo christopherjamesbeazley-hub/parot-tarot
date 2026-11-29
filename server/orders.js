@@ -4,7 +4,7 @@ const {spreads} = require('../data/spreads.json');
 const hash = value => createHash('sha256').update(value).digest('hex');
 const reply = (statusCode, data, headers = {}) => ({statusCode, headers: {'Content-Type':'application/json','Cache-Control':'no-store', ...headers}, body:JSON.stringify(data)});
 function view(row) {
-  return {spread: row.spread, question: row.question, picks: row.picks.map(slot => ({slot, ...row.deck[slot]})), analysis:row.analysis};
+  return {amountCents: row.amount, spread: row.spread, question: row.question, picks: row.picks.map(slot => ({slot, ...row.deck[slot]})), analysis:row.analysis};
 }
 async function fulfill(db, session) {
   if (!/^[a-f0-9-]{36}$/.test(session.client_reference_id || '')) return false;
