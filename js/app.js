@@ -213,7 +213,7 @@ async function startReading(saved) {
   $('#fan-hint').hidden = true;
   $('#deck-zone').hidden = false;
   $('#ai-output').innerHTML = '';
-  $('#ai-button').disabled = false;
+  $('#ai-button').hidden = true;
   $('#save-reading').disabled = false;
   renderBoard();
   updateStatus('Shuffling…');
@@ -522,6 +522,7 @@ function openInspect(i) {
 async function requestAi() {
   const out = $('#ai-output');
   const btn = $('#ai-button');
+  btn.hidden = true;
   btn.disabled = true;
   out.innerHTML = '<p class="muted">Composing a reflection…</p>';
   try {
@@ -539,6 +540,7 @@ async function requestAi() {
     console.warn('AI reflection unavailable:', err.message);
     out.textContent = err.message + ' Your cards are saved. Use the button to retry.';
     btn.disabled = false;
+    btn.hidden = false;
   }
 }
 

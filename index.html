@@ -61,7 +61,7 @@
           <div class="field">
             <label for="question" id="question-label">Your question or theme <span class="muted">(optional)</span></label>
             <textarea class="input" id="question" maxlength="500" rows="2" placeholder="What would be useful to reflect on?"></textarea>
-            <span class="small muted">Your question shapes the reflection, never the cards. Selection is random and fixed once drawn.</span>
+            <span class="small muted">After your draw, AI uses the cards, their positions and your optional question to write your reading.</span>
           </div>
           <div class="field">
             <label class="check"><input type="checkbox" id="reversals" checked> Include reversed cards</label>
@@ -101,9 +101,8 @@
         <article class="panel" id="chapter" role="tabpanel" aria-live="polite"></article>
         <article class="panel" id="combined"></article>
         <article class="panel" id="ai-panel">
-          <h3>A deeper reflection</h3>
-          <p class="small muted">Optional. Pressing the button sends the drawn cards, their positions and your question to an AI service, which writes a reflective interpretation. It cannot change the cards.</p>
-          <button class="btn" type="button" id="ai-button">Ask for an AI reflection</button>
+          <h3>Your reading</h3>
+          <button class="btn" type="button" id="ai-button" hidden>Retry reading</button>
           <div class="ai-output" id="ai-output" aria-live="polite"></div>
         </article>
         <div class="reading__actions">
