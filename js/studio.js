@@ -5,7 +5,6 @@ import { faceSVG, backSVG, svgToDataUri, DEFAULT_ASPECT } from './card-art.js';
 import { assignFiles, matchNameFor } from './matcher.js';
 import { MAX_FILE_BYTES, RATIO_PRESETS, decode, analyze, orientedAspect, median, render, deriveTheme } from './image-tools.js';
 import { saveDeck, loadDeck, clearDeck } from './deck-store.js';
-import { exportDeckPackage, exportFullSite, download } from './exporter.js';
 import { createCard } from './card-element.js';
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -362,7 +361,7 @@ function refresh() {
   renderSummary();
   renderPreview();
   const any = faceSources().some((s) => s.output) || sourceFor('back')?.output;
-  for (const id of ['#use-deck', '#export-deck', '#export-site']) $(id).disabled = !any;
+  $('#use-deck').disabled = !any;
 }
 
 // ---------- slot editor ----------
@@ -566,16 +565,6 @@ function bindControls() {
     await saveDeck({ ...deck, enabled: true });
     $('#publish-note').innerHTML = `Saved in this browser. <a href="./">Open the Reading Room</a> to read with ${esc(deck.name)}.`;
     toast('Your deck is now active in the Reading Room.');
-  }));
-  $('#export-deck').addEventListener('click', () => enqueue(async () => {
-    download(await exportDeckPackage(currentDeck()));
-    $('#publish-note').textContent = 'Deck package downloaded. DECK-README.md inside explains where each file goes.';
-  }));
-  $('#export-site').addEventListener('click', () => enqueue(async () => {
-    const file = await exportFullSite(currentDeck(), (p) => progress(Math.round(p * 100), 100, 'Packaging'));
-    progress(1, 1, '');
-    download(file);
-    $('#publish-note').textContent = 'Complete site downloaded with your deck built in. Unzip it and deploy the folder to Netlify (or any static host).';
   }));
   armConfirm($('#reset-deck'), 'Click again to remove everything', () => {
     enqueue(async () => {

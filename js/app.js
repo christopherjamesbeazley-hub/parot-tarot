@@ -108,7 +108,7 @@ function renderHero() {
   const hero = $('#hero-deck');
   const faceId = 'major-17';
   hero.append(
-    createCard({ back: deck.back(), eager: true }),
+    createCard({ back: deck.back(), face: deck.face('major-00'), eager: true }),
     createCard({ back: deck.back(), eager: true }),
     createCard({ back: deck.back(), face: deck.face(faceId), alt: state.byId.get(faceId).name, flipped: true, eager: true }),
   );

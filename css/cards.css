@@ -6,7 +6,7 @@
 }
 .card__inner {
   position: absolute; inset: 0; transform-style: preserve-3d;
-  transition: transform 700ms var(--ease-out);
+  transition: transform 1050ms var(--ease-out);
 }
 .card.is-flipped .card__inner { transform: rotateY(180deg); }
 .card__face {
@@ -30,7 +30,7 @@
 .entrance__deck .card { --w: clamp(150px, 20vw, 230px); position: absolute; transition: transform 900ms var(--ease-out); }
 .entrance__deck .card:nth-child(2) { transform: rotate(-11deg) translate(-38%, 4%); }
 .entrance__deck .card:nth-child(3) { transform: rotate(9deg) translate(36%, 2%); }
-.entrance__deck .card:nth-child(4) { transform: rotate(-1deg) translateY(-3%); animation: float 7s var(--ease-in-out) infinite; }
+.entrance__deck .card:nth-child(4) { transform: rotate(-1deg) translateY(-3%); animation: float 11s var(--ease-in-out) infinite; }
 .entrance__deck:hover .card:nth-child(2) { transform: rotate(-16deg) translate(-52%, 6%); }
 .entrance__deck:hover .card:nth-child(3) { transform: rotate(14deg) translate(50%, 4%); }
 .entrance__halo { position: absolute; width: 70%; aspect-ratio: 1; border-radius: 50%; border: 1px solid var(--line); box-shadow: 0 0 120px 10px var(--halo-glow) inset; animation: slow-spin 80s linear infinite; }
@@ -140,3 +140,9 @@
 @media (prefers-reduced-motion: reduce) {
   .entrance__deck .card:nth-child(4), .entrance__halo { animation: none; }
 }
+
+@media (hover: hover) {
+  .entrance__deck .card:nth-child(2):hover .card__inner { transform: rotateY(180deg); }
+}
+.edition-preview { display: flex; flex-wrap: wrap; gap: 1rem; }
+.edition-preview img { width: min(9rem, 40%); height: auto; object-fit: contain; }
