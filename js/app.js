@@ -107,12 +107,38 @@ async function confirmPayment() {
 function renderHero() {
   const { deck } = state;
   const hero = $('#hero-deck');
-  const faceId = 'major-17';
-  hero.append(
-    createCard({ back: deck.back(), face: deck.face('major-00'), eager: true }),
-    createCard({ back: deck.back(), face: deck.face('major-01'), eager: true }),
-    createCard({ back: deck.back(), face: deck.face(faceId), alt: state.byId.get(faceId).name, flipped: true, eager: true }),
-  );
+  for (const id of ['major-00', 'major-01', 'major-17']) {
+    const faceUp = id === 'major-17';
+    const card = createCard({ back: deck.back(), face: deck.face(id), flipped: faceUp, eager: true });
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'hero-flip';
+    button.setAttribute('aria-label', 'Show ' + state.byId.get(id).name);
+    button.setAttribute('aria-pressed', String(faceUp));
+    const flip = () => button.setAttribute('aria-pressed', String(card.classList.toggle('is-flipped')));
+    let start = null;
+    let suppressClick = false;
+    button.onpointerdown = event => {
+      if (!event.isPrimary || event.button !== 0) return;
+      suppressClick = false;
+      start = {id:event.pointerId, x:event.clientX, y:event.clientY};
+      button.setPointerCapture(event.pointerId);
+    };
+    button.onpointercancel = () => { start = null; suppressClick = true; };
+    button.onpointerup = event => {
+      if (start?.id !== event.pointerId) return;
+      const dx = Math.abs(event.clientX - start.x);
+      const dy = Math.abs(event.clientY - start.y);
+      start = null;
+      suppressClick = Math.max(dx, dy) >= 12;
+      if (dx >= 32 && dx > dy * 1.3) flip();
+    };
+    button.onclick = event => {
+      if (!suppressClick || event.detail === 0) flip();
+    };
+    card.append(button);
+    hero.append(card);
+  }
   const custom = { browser: 'your custom deck (saved in this browser)', package: deck.name, default: 'the engraved default deck' }[deck.source];
   $('#deck-badge').innerHTML = `Reading with ${esc(custom)} · <a href="studio.html">${deck.source === 'default' ? 'Upload your own designs' : 'Edit in Deck Studio'}</a>`;
 }
