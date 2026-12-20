@@ -3,14 +3,6 @@ const {cards} = require('../data/cards.json');
 const {spreads} = require('../data/spreads.json');
 const hash = value => createHash('sha256').update(value).digest('hex');
 const reply = (statusCode, data, headers = {}) => ({statusCode, headers: {'Content-Type':'application/json','Cache-Control':'no-store', ...headers}, body:JSON.stringify(data)});
-function shuffledDeck(reversals) {
-  const deck = cards.map(c => ({id:c.id, reversed:reversals === true && Boolean(randomInt(2))}));
-  for (let i = deck.length-1; i>0; i--) { const j=randomInt(i+1); [deck[i],deck[j]]=[deck[j],deck[i]]; }
-  return deck;
-}
-function accessCookie(id, token) {
-  return {'Set-Cookie':'tarot_'+id+'='+token+'; HttpOnly; SameSite=Lax; Path=/; Secure; Max-Age=2592000'};
-}
 function view(row) {
   return {amountCents: row.amount, spread: row.spread, question: row.question, picks: row.picks.map(slot => ({slot, ...row.deck[slot]})), analysis:row.analysis};
 }
@@ -32,37 +24,17 @@ function api(db) {
     let b;
     try { b = JSON.parse(event.body); if (!b || typeof b !== 'object') throw Error(); } catch {return reply(400,{error:'Invalid request.'});}
     try {
-      if (b.action === 'free-code' || b.action === 'free-claim') {
-        const email = String(b.email || '').trim().toLowerCase();
-        if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return reply(400,{error:'Enter a valid email address.'});
-        if (b.action === 'free-code') {
-          await db.sendCode(email);
-          return reply(200,{sent:true});
-        }
-        if (!/^\d{6,10}$/.test(b.code || '')) return reply(400,{error:'Enter the numeric code from your email.'});
-        const verified = await db.verifyCode(email,b.code);
-        if (!verified) return reply(403,{error:'The code was invalid or expired. Request a new code.'});
-        const hex = hash('parrot-tarot/free-single/v1/' + email).slice(0,32);
-        const id = [hex.slice(0,8),hex.slice(8,12),hex.slice(12,16),hex.slice(16,20),hex.slice(20)].join('-');
-        const token = db.freeAccessToken(id);
-        const row = {id, owner_hash:hash(token), spread:'single', amount:0, paid:true,
-          question:String(b.question || '').slice(0,500), deck:shuffledDeck(b.reversals)};
-        await db.insertFreeOnce(row);
-        const saved = await db.get(id);
-        if (!saved || saved.amount !== 0 || saved.spread !== 'single') throw Error('Invalid free order');
-        if (saved.owner_hash !== row.owner_hash && !await db.update(saved,{owner_hash:row.owner_hash})) throw Error('Retry claim');
-        return reply(200,{order:id},accessCookie(id,token));
-      }
       if (b.action === 'start') {
         const spread = spreads.find(s => s.id === b.spread);
         if (!spread) return reply(400,{error:'Unknown reading.'});
         const token = randomBytes(32).toString('hex');
-        const deck = shuffledDeck(b.reversals);
+        const deck = cards.map(c => ({id:c.id, reversed:b.reversals === true && Boolean(randomInt(2))}));
+        for (let i = deck.length-1; i>0; i--) { const j=randomInt(i+1); [deck[i],deck[j]]=[deck[j],deck[i]]; }
         const row = {id:randomUUID(), owner_hash:hash(token), spread:spread.id, amount:spread.priceEur*100,
           question:String(b.question || '').slice(0,500), deck};
         await db.insert(row);
         const session = await db.checkout(row,spread);
-        return reply(200,{url:session.url},accessCookie(row.id, token));
+        return reply(200,{url:session.url},{'Set-Cookie':'tarot_'+row.id+'='+token+'; HttpOnly; SameSite=Lax; Path=/; Secure; Max-Age=2592000'});
       }
       if (!/^[a-f0-9-]{36}$/.test(b.order || '')) return reply(400,{error:'Invalid order.'});
       let row = await db.get(b.order);
