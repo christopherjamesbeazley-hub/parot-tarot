@@ -7,7 +7,7 @@ const { spreads } = require('../data/spreads.json');
 
 const CARDS = new Map(catalogue.cards.map((c) => [c.id, c]));
 const SPREADS = new Map(spreads.map((s) => [s.id, s]));
-const TIMEOUT_MS = Number(process.env.AI_TIMEOUT_MS) || 25000;
+const TIMEOUT_MS = Number(process.env.AI_TIMEOUT_MS) || 45000;
 const RATE_LIMIT = Number(process.env.AI_RATE_LIMIT) || 8; // requests per window per client
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 const hits = new Map(); // best effort; resets when the function instance is recycled
@@ -85,7 +85,7 @@ function buildPrompt({ spread, cards, question }) {
 }
 
 async function callProvider(system, user) {
-  const provider = (process.env.AI_PROVIDER || 'anthropic').toLowerCase();
+  const provider = (process.env.AI_PROVIDER || (/^claude-/i.test(process.env.AI_MODEL || '') ? 'anthropic' : 'openai')).trim().toLowerCase();
   const key = process.env.AI_API_KEY;
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
@@ -94,9 +94,9 @@ async function callProvider(system, user) {
       const res = await fetch('https://api.anthropic.com/v1/messages', {
         method: 'POST', signal: ctrl.signal,
         headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01' },
-        body: JSON.stringify({ model: process.env.AI_MODEL || 'claude-sonnet-5-5', max_tokens: 1500, system, messages: [{ role: 'user', content: user }] }),
+        body: JSON.stringify({ model: process.env.AI_MODEL || 'claude-sonnet-5-5', max_tokens: 4096, system, messages: [{ role: 'user', content: user }] }),
       });
-      if (!res.ok) throw new Error(`provider status ${res.status}`);
+      if (!res.ok) throw Object.assign(new Error(`provider status ${res.status}`), { providerStatus: res.status });
       const data = await res.json();
       return (data.content || []).filter((b) => b.type === 'text').map((b) => b.text).join('');
     }
@@ -108,7 +108,7 @@ async function callProvider(system, user) {
       headers: { 'content-type': 'application/json', authorization: `Bearer ${key}` },
       body: JSON.stringify({ model: process.env.AI_MODEL, messages: [{ role: 'system', content: system }, { role: 'user', content: user }], response_format: { type: 'json_object' } }),
     });
-    if (!res.ok) throw new Error(`provider status ${res.status}`);
+    if (!res.ok) throw Object.assign(new Error(`provider status ${res.status}`), { providerStatus: res.status });
     const data = await res.json();
     return data.choices?.[0]?.message?.content || '';
   } finally {
@@ -156,7 +156,10 @@ async function handler(event) {
     return json(200, { aiGenerated: true, analysis });
   } catch (err) {
     console.error('interpret failed:', err.name === 'AbortError' ? 'timeout' : err.message);
-    return json(err.name === 'AbortError' ? 504 : 502, { error: 'The AI reflection could not be completed.' });
+    if (err.name === 'AbortError') return json(504, {error:'The reading provider took too long to respond.'});
+    if ([401,403,404].includes(err.providerStatus)) return json(503,{error:'The reading provider needs an account or model configuration update.'});
+    if (err.providerStatus === 429) return json(429,{error:'The reading provider has reached a usage limit.'});
+    return json(502,{error:'The reading provider could not return a complete interpretation.'});
   }
 }
 

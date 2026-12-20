@@ -64,7 +64,11 @@ function api(db) {
         const saved = await db.update(locked,{analysis,lease_until:0});
         if (!saved) throw Error();
         return reply(200,view(saved));
-      } catch {await db.update(locked,{lease_until:0}); throw Error();}
+      } catch (err) {
+        await db.update(locked,{lease_until:0});
+        if (err.readingFailure) return err.readingFailure;
+        throw err;
+      }
     } catch {return reply(503,{error:'Service unavailable. Retry with the same order.'});}
   };
 }

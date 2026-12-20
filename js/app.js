@@ -568,7 +568,10 @@ async function requestAi() {
     renderAi(data.analysis);
   } catch (err) {
     console.warn('AI reflection unavailable:', err.message);
-    out.textContent = err.message + ' Your cards are saved. Use the button to retry.';
+    out.innerHTML = '<h4>Card guide for your draw</h4>' + state.drawn.map(({card, reversed, position}) =>
+      '<p><strong>' + esc(position.name) + ': ' + esc(card.name) + (reversed ? ' (reversed)' : '') + '.</strong> ' +
+      esc(reversed ? card.reversed : card.upright) + '</p>').join('') +
+      '<p class="muted">' + esc(err.message) + ' Your cards are saved. Retry the AI reading with this order.</p>';
     btn.disabled = false;
     btn.hidden = false;
   }

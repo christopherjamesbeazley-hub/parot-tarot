@@ -38,7 +38,7 @@ function services(env) {
     },
     async read(payload) {
       const res = await interpret.handler({ httpMethod: 'POST', body: JSON.stringify(payload), headers: { 'x-nf-client-connection-ip': payload.order } });
-      if (res.statusCode !== 200) throw Error('Reading unavailable');
+      if (res.statusCode !== 200) throw Object.assign(new Error('Reading unavailable'), {readingFailure:res});
       return JSON.parse(res.body).analysis;
     }
   };
