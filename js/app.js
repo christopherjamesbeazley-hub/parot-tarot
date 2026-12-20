@@ -66,6 +66,7 @@ async function init() {
   renderHero();
   renderModes();
   bindEvents();
+  bindFreeDraw();
   if (orderId) await confirmPayment();
   else if (location.hash === '#journal') openJournal();
 
@@ -84,6 +85,10 @@ async function confirmPayment() {
   try {
     const saved = await orderApi('status');
     const spread = state.spreads.find(s => s.id === saved.spread);
+    if (saved.amountCents === 0) {
+      await startReading(saved);
+      return;
+    }
     title.textContent = 'Payment confirmed';
     detail.textContent = spread.name + ' · Paid ' + euros.format(saved.amountCents / 100);
     $('#confirmation-reference').textContent = 'Order reference: ' + orderId;
@@ -179,6 +184,40 @@ async function checkout(spread, question, reversals, button) {
     paymentMessage(err.message || 'Unable to open checkout. Please retry.');
   }
 }
+function bindFreeDraw() {
+  const dialog = $('#free-dialog'), form = $('#free-form'), email = $('#free-email'), code = $('#free-code');
+  const submit = $('#free-submit'), reset = $('#free-reset'), message = $('#free-message');
+  function codeStep(active) {
+    email.readOnly = active;
+    code.required = active;
+    $('#free-code-field').hidden = !active;
+    reset.hidden = !active;
+    submit.textContent = active ? 'Open my free reading' : 'Email me a code';
+    (active ? code : email).focus();
+  }
+  $('#open-free-draw').onclick = () => dialog.showModal();
+  $('#free-close').onclick = () => dialog.close();
+  reset.onclick = () => { code.value = ''; message.textContent = ''; codeStep(false); };
+  form.onsubmit = async event => {
+    event.preventDefault();
+    if (submit.disabled) return;
+    submit.disabled = reset.disabled = true;
+    const verifying = code.required;
+    message.textContent = verifying ? 'Verifying your code…' : 'Sending your code…';
+    try {
+      if (verifying) {
+        const saved = await orderApi('free-claim',{email:email.value,code:code.value,question:$('#free-question').value.trim(),reversals:$('#free-reversals').checked});
+        location.assign('?order=' + encodeURIComponent(saved.order));
+      } else {
+        await orderApi('free-code',{email:email.value});
+        codeStep(true);
+        message.textContent = 'Check your inbox for the sign-in code.';
+      }
+    } catch (err) { message.textContent = err.message; }
+    finally { submit.disabled = reset.disabled = false; }
+  };
+}
+
 function bindEvents() {
   $('#begin').addEventListener('click', () => show('setup'));
   document.querySelector('[data-quick="single"]').addEventListener('click', () => {

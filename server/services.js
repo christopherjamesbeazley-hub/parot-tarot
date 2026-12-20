@@ -13,6 +13,23 @@ function services(env) {
       Prefer: 'return=representation', 'Content-Type': 'application/json' }, body: JSON.stringify(body)
   });
   return {
+    freeAccessToken: id => require('node:crypto').createHmac('sha256', env.SUPABASE_SERVICE_ROLE_KEY).update('free-order-cookie/' + id).digest('hex'),
+    insertFreeOnce: row => remote(env.SUPABASE_URL + '/rest/v1/tarot_orders?on_conflict=id', {
+      method:'POST', headers:{apikey:env.SUPABASE_SERVICE_ROLE_KEY, Authorization:'Bearer ' + env.SUPABASE_SERVICE_ROLE_KEY,
+        Prefer:'resolution=ignore-duplicates,return=representation', 'Content-Type':'application/json'}, body:JSON.stringify(row)
+    }),
+    async sendCode(email) {
+      await remote(env.SUPABASE_URL + '/auth/v1/otp', {method:'POST',
+        headers:{apikey:env.SUPABASE_SERVICE_ROLE_KEY,'Content-Type':'application/json'}, body:JSON.stringify({email,create_user:true})});
+    },
+    async verifyCode(email, token) {
+      const response = await fetch(env.SUPABASE_URL + '/auth/v1/verify', {method:'POST', signal:AbortSignal.timeout(10000),
+        headers:{apikey:env.SUPABASE_SERVICE_ROLE_KEY,'Content-Type':'application/json'},body:JSON.stringify({email,token,type:'email'})});
+      if (response.status === 400 || response.status === 403 || response.status === 422) return false;
+      if (!response.ok) throw Error('Verification unavailable');
+      const {user} = await response.json();
+      return Boolean(user?.email_confirmed_at && user.email?.toLowerCase() === email);
+    },
     insert: row => db('', 'POST', row),
     get: async id => (await db('?id=eq.' + id, 'GET'))[0],
     update: async (row, changes) => (await db('?id=eq.' + row.id + '&revision=eq.' + row.revision, 'PATCH',

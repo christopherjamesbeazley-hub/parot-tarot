@@ -43,6 +43,7 @@
         <p class="lede">Sometimes the most interesting answers begin with a better question.</p>
         <div class="entrance__actions">
           <button class="btn btn--primary" type="button" id="begin">Begin your reading</button>
+          <button class="btn btn--primary" type="button" id="open-free-draw">Try a free single-card reading</button>
           <button class="btn btn--ghost" type="button" data-quick="single">Single card · €4</button>
         </div>
         <p class="deck-badge" id="deck-badge" aria-live="polite">Loading deck…</p>
@@ -117,6 +118,20 @@
       </section>
     </section>
   </main>
+  <dialog id="free-dialog" aria-labelledby="free-title">
+    <h2 id="free-title">Your free single-card reading</h2>
+    <p>One card and one written reflection per verified email address. Use the same email to reopen your reading.</p>
+    <form id="free-form">
+      <div class="field"><label for="free-email">Email address</label><input class="input" type="email" id="free-email" autocomplete="email" required maxlength="254"></div>
+      <div class="field"><label for="free-question">Question or theme (optional)</label><textarea class="input" id="free-question" maxlength="500"></textarea></div>
+      <label><input type="checkbox" id="free-reversals" checked> Include reversed cards</label>
+      <div class="field" id="free-code-field" hidden><label for="free-code">Code from your email</label><input class="input" id="free-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,10}" maxlength="10"></div>
+      <p id="free-message" role="status"></p>
+      <button class="btn btn--primary" id="free-submit">Email me a code</button>
+      <button class="btn" type="button" id="free-reset" hidden>Change email or request another code</button>
+      <button class="btn" type="button" id="free-close">Close</button>
+    </form>
+  </dialog>
 
   <dialog id="inspect-dialog" aria-labelledby="inspect-title">
     <div class="dialog__head"><h2 id="inspect-title"></h2><button class="btn btn--small btn--ghost" type="button" data-close>Close</button></div>
