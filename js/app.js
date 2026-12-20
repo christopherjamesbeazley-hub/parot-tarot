@@ -581,14 +581,13 @@ function renderAi(a) {
   state.analysis = a;
   $('#save-reading').disabled = false;
   const out = $('#ai-output');
-    out.innerHTML = `<span class="ai-label">AI-generated reflection</span>
-      <h4>The central theme</h4><p>${esc(a.centralTheme)}</p>
+    out.innerHTML = `<h4>The central theme</h4><p>${esc(a.centralTheme)}</p>
       <h4>Individual cards</h4>${a.cards.map((c) => `<p><strong>${esc(c.position)}: ${esc(c.card)}.</strong> ${esc(c.text)}</p>`).join('')}
       <h4>Connections</h4><p>${esc(a.connections)}</p>
       <h4>Alternative interpretations</h4><ul>${a.alternatives.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
       <h4>The reflection</h4><p class="reflect">${esc(a.reflection)}</p>
       <h4>A practical perspective</h4><p>${esc(a.practical)}</p>
-      <p class="small muted">Written by an AI model from the cards above. It is a prompt for your own thinking, not a prediction or professional advice.</p>`;
+      <p class="small muted">Use this reading as a prompt for your own reflection.</p>`;
 }
 
 // ---------- journal ----------
