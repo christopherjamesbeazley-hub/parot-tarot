@@ -142,7 +142,11 @@
 }
 
 @media (hover: hover) {
-  .entrance__deck .card:nth-child(2):hover .card__inner { transform: rotateY(180deg); }
+  .entrance__deck .card:hover .card__inner { transform: rotateY(180deg); }
+  .entrance__deck .card.is-flipped:hover .card__inner { transform: rotateY(0deg); }
 }
-.edition-preview { display: flex; flex-wrap: wrap; gap: 1rem; }
-.edition-preview img { width: min(9rem, 40%); height: auto; object-fit: contain; }
+
+.edition-shelf { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr)); gap:1rem; max-width:58rem; }
+.edition-shelf img, .edition-soon { display:block; width:100%; aspect-ratio:537/920; border-radius:.6rem; }
+.edition-shelf img { object-fit:contain; }
+.edition-soon { display:grid; place-items:center; border:1px dashed var(--line); }

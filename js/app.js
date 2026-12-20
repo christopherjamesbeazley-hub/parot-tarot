@@ -67,6 +67,7 @@ async function init() {
   renderModes();
   bindEvents();
   if (orderId) await confirmPayment();
+  else if (location.hash === '#journal') openJournal();
 
 }
 
@@ -109,7 +110,7 @@ function renderHero() {
   const faceId = 'major-17';
   hero.append(
     createCard({ back: deck.back(), face: deck.face('major-00'), eager: true }),
-    createCard({ back: deck.back(), eager: true }),
+    createCard({ back: deck.back(), face: deck.face('major-01'), eager: true }),
     createCard({ back: deck.back(), face: deck.face(faceId), alt: state.byId.get(faceId).name, flipped: true, eager: true }),
   );
   const custom = { browser: 'your custom deck (saved in this browser)', package: deck.name, default: 'the engraved default deck' }[deck.source];
