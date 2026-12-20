@@ -86,7 +86,8 @@ function buildPrompt({ spread, cards, question }) {
 
 async function callProvider(system, user) {
   const provider = (process.env.AI_PROVIDER || (/^claude-/i.test(process.env.AI_MODEL || '') ? 'anthropic' : 'openai')).trim().toLowerCase();
-  const key = process.env.AI_API_KEY;
+  const key = process.env.AI_API_KEY.trim();
+  const model = (process.env.AI_MODEL || '').trim();
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
   try {
@@ -94,7 +95,7 @@ async function callProvider(system, user) {
       const res = await fetch('https://api.anthropic.com/v1/messages', {
         method: 'POST', signal: ctrl.signal,
         headers: { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01' },
-        body: JSON.stringify({ model: process.env.AI_MODEL || 'claude-sonnet-5-5', max_tokens: 4096, system, messages: [{ role: 'user', content: user }] }),
+        body: JSON.stringify({ model: model || 'claude-sonnet-5-5', max_tokens: 4096, system, messages: [{ role: 'user', content: user }] }),
       });
       if (!res.ok) throw Object.assign(new Error(`provider status ${res.status}`), { providerStatus: res.status });
       const data = await res.json();
@@ -106,7 +107,7 @@ async function callProvider(system, user) {
     const res = await fetch(`${base}/chat/completions`, {
       method: 'POST', signal: ctrl.signal,
       headers: { 'content-type': 'application/json', authorization: `Bearer ${key}` },
-      body: JSON.stringify({ model: process.env.AI_MODEL, messages: [{ role: 'system', content: system }, { role: 'user', content: user }], response_format: { type: 'json_object' } }),
+      body: JSON.stringify({ model, messages: [{ role: 'system', content: system }, { role: 'user', content: user }], response_format: { type: 'json_object' } }),
     });
     if (!res.ok) throw Object.assign(new Error(`provider status ${res.status}`), { providerStatus: res.status });
     const data = await res.json();
@@ -157,7 +158,9 @@ async function handler(event) {
   } catch (err) {
     console.error('interpret failed:', err.name === 'AbortError' ? 'timeout' : err.message);
     if (err.name === 'AbortError') return json(504, {error:'The reading provider took too long to respond.'});
-    if ([401,403,404].includes(err.providerStatus)) return json(503,{error:'The reading provider needs an account or model configuration update.'});
+    if (err.providerStatus === 401) return json(503,{error:'The reading provider rejected the configured credentials (401).'});
+    if (err.providerStatus === 403) return json(503,{error:'The reading provider denied access to this request (403).'});
+    if (err.providerStatus === 404) return json(503,{error:'The configured model or API endpoint could not be found or accessed (404).'});
     if (err.providerStatus === 429) return json(429,{error:'The reading provider has reached a usage limit.'});
     return json(502,{error:'The reading provider could not return a complete interpretation.'});
   }
