@@ -68,7 +68,8 @@ main { padding: 0 var(--gutter) 80px; max-width: 1280px; margin: 0 auto; }
 .btn:active { transform: translateY(1px); }
 .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 .btn--primary { background: var(--deck-accent); border-color: var(--deck-accent); color: var(--on-accent); font-weight: 600; }
-.btn--primary:hover { background: color-mix(in srgb, var(--deck-accent) 85%, white); border-color: transparent; }
+.btn--primary:hover,
+.btn[data-quick="single"]:is(:hover, :focus-visible) { color: var(--on-accent); background: color-mix(in srgb, var(--deck-accent) 85%, white); border-color: transparent; }
 .btn--ghost { background: transparent; border-color: transparent; color: var(--silver); }
 .btn--ghost:hover { background: var(--surface); border-color: var(--line); }
 .btn--small { padding: 6px 12px; min-height: 34px; font-size: 0.72rem; }
