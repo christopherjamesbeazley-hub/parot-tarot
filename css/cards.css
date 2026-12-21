@@ -28,11 +28,11 @@
 .entrance__actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
 .entrance__deck { position: relative; height: min(70vh, 560px); display: grid; place-items: center; }
 .entrance__deck .card { --w: clamp(150px, 20vw, 230px); position: absolute; transition: transform 900ms var(--ease-out); }
-.entrance__deck .card:nth-child(2) { transform: rotate(-11deg) translate(-38%, 4%); }
-.entrance__deck .card:nth-child(3) { transform: rotate(9deg) translate(36%, 2%); }
-.entrance__deck .card:nth-child(4) { transform: rotate(-1deg) translateY(-3%); animation: float 11s var(--ease-in-out) infinite; }
-.entrance__deck:hover .card:nth-child(2) { transform: rotate(-16deg) translate(-52%, 6%); }
-.entrance__deck:hover .card:nth-child(3) { transform: rotate(14deg) translate(50%, 4%); }
+.entrance__deck .card[data-slot="0"] { transform: rotate(-11deg) translate(-38%, 4%); }
+.entrance__deck .card[data-slot="2"] { transform: rotate(9deg) translate(36%, 2%); }
+.entrance__deck .card[data-slot="1"] { z-index: 2; transform: rotate(-1deg) translateY(-3%); animation: float 11s var(--ease-in-out) infinite; }
+.entrance__deck:hover .card[data-slot="0"] { transform: rotate(-16deg) translate(-52%, 6%); }
+.entrance__deck:hover .card[data-slot="2"] { transform: rotate(14deg) translate(50%, 4%); }
 .entrance__halo { position: absolute; width: 70%; aspect-ratio: 1; border-radius: 50%; border: 1px solid var(--line); box-shadow: 0 0 120px 10px var(--halo-glow) inset; animation: slow-spin 80s linear infinite; }
 .entrance__halo::after { content: ''; position: absolute; inset: 9%; border-radius: 50%; border: 1px dashed color-mix(in srgb, var(--deck-accent) 25%, transparent); }
 @keyframes float { 50% { transform: rotate(-1deg) translateY(-6%); } }
@@ -138,7 +138,7 @@
   .chapter .card, .inspect .card { --w: min(220px, 60vw); margin-inline: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .entrance__deck .card:nth-child(4), .entrance__halo { animation: none; }
+  .entrance__deck .card[data-slot="1"], .entrance__halo { animation: none; }
 }
 
 .hero-flip { position:absolute; inset:0; z-index:1; padding:0; border:0; border-radius:inherit; background:transparent; cursor:pointer; touch-action:pan-y pinch-zoom; }
@@ -149,3 +149,6 @@
 .edition-shelf img, .edition-soon { display:block; width:100%; aspect-ratio:537/920; border-radius:.6rem; }
 .edition-shelf img { object-fit:contain; }
 .edition-soon { display:grid; place-items:center; border:1px dashed var(--line); }
+
+.entrance__deck.has-rotated .card { animation: none; }
+.hero-swap { position:absolute; bottom:0; z-index:3; }

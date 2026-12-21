@@ -107,11 +107,19 @@ async function confirmPayment() {
 function renderHero() {
   const { deck } = state;
   const hero = $('#hero-deck');
-  for (const id of ['major-00', 'major-01', 'major-17']) {
+  function rotateCards(direction) {
+    hero.classList.add('has-rotated');
+    for (const card of hero.querySelectorAll('.card')) {
+      card.dataset.slot = String((Number(card.dataset.slot) + direction + 3) % 3);
+    }
+  }
+  $('#swap-preview').addEventListener('click', () => rotateCards(1));
+  for (const [id, slot] of [['major-00', 0], ['major-01', 2], ['major-17', 1]]) {
     const faceUp = id === 'major-17';
     const card = createCard({ back: deck.back(), face: deck.face(id), flipped: faceUp, eager: true });
     const button = document.createElement('button');
     button.type = 'button';
+    card.dataset.slot = String(slot);
     button.className = 'hero-flip';
     button.setAttribute('aria-label', 'Show ' + state.byId.get(id).name);
     button.setAttribute('aria-pressed', String(faceUp));
@@ -127,11 +135,12 @@ function renderHero() {
     button.onpointercancel = () => { start = null; suppressClick = true; };
     button.onpointerup = event => {
       if (start?.id !== event.pointerId) return;
-      const dx = Math.abs(event.clientX - start.x);
+      const delta = event.clientX - start.x;
+      const dx = Math.abs(delta);
       const dy = Math.abs(event.clientY - start.y);
       start = null;
       suppressClick = Math.max(dx, dy) >= 12;
-      if (dx >= 32 && dx > dy * 1.3) flip();
+      if (dx >= 32 && dx > dy * 1.3) rotateCards(Math.sign(delta));
     };
     button.onclick = event => {
       if (!suppressClick || event.detail === 0) flip();
