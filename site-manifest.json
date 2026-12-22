@@ -106,7 +106,6 @@
     "js/package.json",
     "js/random.js",
     "js/studio.js",
-    "js/theme.js",
     "js/zip.js",
     "netlify/functions/order.js",
     "netlify/functions/stripe-webhook.js",
