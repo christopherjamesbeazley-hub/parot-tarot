@@ -59,7 +59,9 @@ async function init() {
     state.deck = deck;
   } catch (err) {
     console.error(err);
-    $('#deck-badge').textContent = 'The deck could not be loaded. Please refresh, or serve the site from a web server.';
+    const deckError = $('#deck-error');
+    deckError.hidden = false;
+    deckError.textContent = 'The deck could not be loaded. Please refresh, or serve the site from a web server.';
     return;
   }
   applyDeckTheme(state.deck);
@@ -148,8 +150,6 @@ function renderHero() {
     card.append(button);
     hero.append(card);
   }
-  const custom = { browser: 'your custom deck (saved in this browser)', package: deck.name, default: 'the engraved default deck' }[deck.source];
-  $('#deck-badge').innerHTML = `Reading with ${esc(custom)} · <a href="studio.html">${deck.source === 'default' ? 'Upload your own designs' : 'Edit in Deck Studio'}</a>`;
 }
 
 function renderModes() {
