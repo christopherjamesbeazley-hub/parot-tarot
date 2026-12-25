@@ -163,7 +163,7 @@
 .entrance-details h2 { margin-bottom: 12px; }
 .entrance-details p + p { margin-top: 16px; }
 .entrance-details ul { margin-top: 12px; padding-inline-start: 1.25em; }
-.entrance-details a { color: var(--accent-text); text-decoration: underline; }
+.entrance-details section a { color: var(--accent-text); text-decoration: underline; }
 .entrance-reflection {
   grid-column: 1 / -1;
   text-align: center;
