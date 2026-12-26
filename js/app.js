@@ -215,7 +215,9 @@ async function checkout(spread, question, reversals, button) {
   }
 }
 function bindEvents() {
-  $('#begin').addEventListener('click', () => show('setup'));
+  document.querySelectorAll('[data-begin]').forEach(button => {
+    button.addEventListener('click', () => show('setup'));
+  });
   document.querySelector('[data-quick="single"]').addEventListener('click', () => {
     $('#mode-single').checked = true;
     updateQuestionLabel();
